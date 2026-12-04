@@ -118,6 +118,8 @@ html {
 }
 
 :root {
+  --scrim: linear-gradient(transparent, rgba(0, 0, 0, .72) 1rem);
+  --fs-photocred: .75rem;
   --forest: #2c5e38;
   --forest-ink: #fff;
   --bg: #fafbf7;
@@ -911,7 +913,7 @@ footer p {
 .pair figcaption {
   color: #fff;
   font-family: var(--display);
-  background: linear-gradient(#0000, #0009);
+  background: var(--scrim);
   padding: 18px 10px 7px;
   font-size: 1.05rem;
   font-weight: 600;
@@ -921,10 +923,9 @@ footer p {
   right: 0;
 }
 
-.pair figcaption small {
+.pair figcaption small,.ph.big figcaption small {
   font-family: var(--body);
-  opacity: .85;
-  font-size: .68rem;
+  font-size: var(--fs-photocred);
   font-weight: 400;
   display: block;
 }
@@ -1796,10 +1797,10 @@ section.sub {
 }
 
 .sp-photo figcaption {
-  color: #f4f7f1;
-  background: linear-gradient(#0000, #0009);
+  color: #fff;
+  background: var(--scrim);
   padding: 22px 12px 8px;
-  font-size: .75rem;
+  font-size: var(--fs-photocred);
   position: absolute;
   bottom: 0;
   left: 0;
@@ -1902,7 +1903,7 @@ section.sub {
 .ph.big figcaption {
   color: #fff;
   font-family: var(--display);
-  background: linear-gradient(#0000, #000000a6);
+  background: var(--scrim);
   padding: 28px 14px 10px;
   font-size: clamp(1.1rem, 2.4vw, 1.5rem);
   font-weight: 600;
@@ -1913,17 +1914,8 @@ section.sub {
 }
 
 .ph.big figcaption i {
-  opacity: .9;
   font-size: .7em;
   font-weight: 400;
-}
-
-.ph.big figcaption small {
-  font-family: var(--body);
-  opacity: .85;
-  font-size: .72rem;
-  font-weight: 400;
-  display: block;
 }
 
 .cmp-wrap {
@@ -2777,7 +2769,7 @@ figcaption small a,.sp-photo figcaption a {
 }
 
 .nc-ov {
-  background: linear-gradient(#0000 50%, #111612d9);
+  background: linear-gradient(#0000 35%, #111612e6 75%);
   align-items: flex-end;
   gap: 6px;
   padding: 28px 12px 10px;
@@ -4867,7 +4859,7 @@ footer .fcols li a {
 .pcr > summary {
   list-style: none; cursor: pointer;
   display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%;
-  background: rgb(30 24 20 / .62); color: #fff; font: 700 .85rem/1 var(--body);
+  background: rgb(30 24 20 / .72); color: #fff; font: 700 .85rem/1 var(--body);
   backdrop-filter: blur(2px);
 }
 .pcr > summary::-webkit-details-marker { display: none; }
