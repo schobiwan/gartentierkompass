@@ -4,6 +4,7 @@ from urllib.parse import quote_plus
 from data.more import DAMAGE, PAIRS
 from data.species import ROLE, S
 from data.vk import MERKMALE, RATGEBER
+from data.winter import WINTER
 from gtk.components import (
     act_text, card, cred_long, grp_tag, img, month_range, months_bar, product,
     role_badge,
@@ -113,8 +114,8 @@ def page_species(s):
         more += '<li><a href="https://waldtierkompass.de/" rel="noopener">Mehr Wildtiere im Waldtierkompass</a></li>'
     else:
         more += '<li><a href="https://vogelkompass.de/" rel="noopener">Vögel im Garten im Vogelkompass</a></li>'
-    rg = [r for r, d in RATGEBER.items() if k in d["related"]]
-    rgline = (" <p>" + " · ".join(f'<a href="{R}ratgeber/{r}/index.html">{e(RATGEBER[r]["title"])}</a>' for r in rg) + "</p>") if rg else ""
+    rg = [(r, d["title"]) for r, d in RATGEBER.items() if k in d["related"]] + [(w, d["title"]) for w, d in WINTER.items() if k in d["species"]]
+    rgline = (" <p>" + " · ".join(f'<a href="{R}ratgeber/{r}/index.html">{e(tt)}</a>' for r, tt in rg) + "</p>") if rg else ""
     dmg = [it for _, _, _, items in DAMAGE for it in items if k in it[3]]
     dmgline = (f'<p class="yeartext">Typisches Schadbild: <a href="{R}schadbilder/index.html">{e(dmg[0][1])}</a>.</p>' if dmg else "")
     rel = related_for(s)

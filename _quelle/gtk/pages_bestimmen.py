@@ -2,10 +2,10 @@
 
 import math
 import re
-from data.more import DAMAGE, DAMAGE_STEPS, PAIRS
+from data.more import DAMAGE, DAMAGE_STEPS, PAIR_SEO, PAIRS
 from data.species import ROLE, S
-from data.vk import MERKMALE
-from gtk.components import GENERIC_GEAR, gear_for, gearband, mcard, pair_card, pair_fig, product
+from data.vk import MERKMAL_PLUS, MERKMAL_SEO, MERKMALE
+from gtk.components import GENERIC_GEAR, gear_for, gearband, mcard, month_range, pair_card, pair_fig, product
 from gtk.config import BASE, NAMES, SITE, SP
 from gtk.layout import ADNOTE, crumbs, footer, head, nav
 from gtk.util import e, fit_desc, fit_title, join_de, write
@@ -24,11 +24,14 @@ def page_pairs():
         trs = "".join(f'<tr><th scope="row">{e(r[0])}</th><td data-label="{e(na)}">{e(r[1])}</td><td data-label="{e(nb)}">{e(r[2])}</td></tr>' for r in rows)
         btns = " ".join(f'<a class="btn{" ghost" if j else ""}" href="{R}arten/{k}/index.html">{e(NAMES[k])} im Porträt</a>' for j, k in enumerate([x for x in (a, b) if x in SP]))
         rel = [PAIRS[(i + d) % len(PAIRS)] for d in (1, 2, 3)]
-        body = (head(R, fit_title(f"{na} oder {nb}? Unterschiede erkennen", f"{na} oder {nb}? Der Unterschied", f"{na} oder {nb}?"), fit_desc(f"{na} oder {nb}? {intro} {short}") if len(f"{na} oder {nb}? {intro}") <= 158 else fit_desc(f"{na} oder {nb}? {short} {merk}"), f"unterscheiden/{slug}/", "article") + nav(R, "bestimmen") +
+        ptitle, pdesc = PAIR_SEO[slug]
+        ml = [(m[0], m[2]) for m in MERKMALE if any(k in (x for x, _ in m[4]) for k in (a, b))]
+        inmerk = ('<p class="inmerk">Auch zu finden unter: ' + " · ".join(f'<a href="{R}merkmale/{ms}/index.html">{e(mt)}</a>' for ms, mt in ml) + '</p> ') if ml else ""
+        body = (head(R, fit_title(ptitle), pdesc, f"unterscheiden/{slug}/", "article") + nav(R, "bestimmen") +
                 '<main id="main" tabindex="-1"> ' + crumbs(R, [("Doppelgänger", "unterscheiden/"), (f"{na} oder {nb}", f"unterscheiden/{slug}/")]) +
                 f'<article class="wrap pairpage"> <h1>{e(na)} oder {e(nb)}?</h1> <p class="intro">{e(intro)}</p> <div class="ph big"> {pair_fig(R, a, "(max-width: 760px) 92vw, 560px", True, True)}{pair_fig(R, b, "(max-width: 760px) 92vw, 560px", True, True)} </div> '
                 f'<section aria-labelledby="h-cmp"> <h2 id="h-cmp">Die Unterschiede</h2> <div class="cmp-wrap"><table class="cmp cmp-pair"> <thead><tr><td></td><th scope="col">{e(na)}</th><th scope="col">{e(nb)}</th></tr></thead> <tbody>{trs}</tbody> </table></div> '
-                f'<p class="merksatz"><b>Merkhilfe:</b> {e(merk)}</p> <p class="actions"> {btns} </p> </section> '
+                f'<p class="merksatz"><b>Merkhilfe:</b> {e(merk)}</p> <p class="actions"> {btns} </p> {inmerk}</section> '
                 f'<section class="related" aria-labelledby="h-more"> <h2 id="h-more">Weitere Doppelgänger</h2> <ul class="pairs three">{"".join(pair_card(R, q, "h3") for q in rel)}</ul> </section> </article> ' + gearband(R, "Zum Unterscheiden im Garten", gear_for(SP[a]["grp"], slug), defer=True) + '</main> ' + footer(R))
         write(f"unterscheiden/{slug}/index.html", body)
 
@@ -89,10 +92,21 @@ def page_merkmale():
         ld = [{"@context": "https://schema.org", "@type": "ItemList", "name": title, "numberOfItems": len(items),
                "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": SP[k]["name"], "url": f"{BASE}arten/{k}/"} for i, (k, _) in enumerate(items)]}]
         others = [m for m in MERKMALE if m[0] != slug][:6]
+        keys = {k for k, _ in items}
+        relp = [q for q in PAIRS if q[1] in keys or q[2] in keys][:3]
+        plus = MERKMAL_PLUS.get(slug)
+        kurz = f'<p class="merksatz"><b>Kurz gesagt:</b> {e(plus["kurz"])}</p> ' if plus else ""
+        cmp_ = ""
+        if plus:
+            trs = "".join(f'<tr><th scope="row"><a href="{R}arten/{k}/index.html">{e(SP[k]["name"])}</a></th><td data-label="Erkennen">{e(why)}</td><td data-label="Wo im Garten">{e(SP[k]["where"])}</td>'
+                          f'<td data-label="Zu sehen">{e(month_range(SP[k]))}</td><td data-label="Rolle">{e(SP[k]["roleline"])}</td></tr>' for k, why in items)
+            cmp_ = (f'<h2 class="h3 mt" id="h-cmp">Kurzvergleich</h2> <div class="cmp-wrap" tabindex="0" role="region" aria-label="Kurzvergleich, seitlich scrollbar"><table class="cmp"> '
+                    f'<thead><tr><th scope="col">Art</th><th scope="col">Erkennen</th><th scope="col">Wo im Garten</th><th scope="col">Zu sehen</th><th scope="col">Rolle</th></tr></thead> <tbody>{trs}</tbody> </table></div> ')
+        pairs_ = (f'<h2 class="h3 mt" id="h-vgl">Passende Vergleiche</h2> <ul class="pairs wide">{"".join(pair_card(R, q, "h3") for q in relp)}</ul> ') if relp else ""
         ol = "".join(f'<li><a href="{R}merkmale/{m[0]}/index.html">{e(m[1])}</a></li>' for m in others)
-        body = (head(R, f"{title} – was ist das? · {SITE}", fit_desc(intro), f"merkmale/{slug}/", ld=ld, og_img=f"photos/{items[0][0]}.webp", og_alt=SP[items[0][0]]["name"]) + nav(R, "bestimmen") +
+        body = (head(R, fit_title(MERKMAL_SEO[slug][0]), MERKMAL_SEO[slug][1], f"merkmale/{slug}/", ld=ld, og_img=f"photos/{items[0][0]}.webp", og_alt=SP[items[0][0]]["name"]) + nav(R, "bestimmen") +
                 '<main id="main" tabindex="-1"> ' + crumbs(R, [("Nach Aussehen", "merkmale/"), (title, f"merkmale/{slug}/")]) +
-                f'<section class="block page"> <div class="wrap"> <h1>{e(title)}</h1> <p class="intro">{e(intro)}</p> <ul class="mlist">{lis}</ul> '
+                f'<section class="block page"> <div class="wrap"> <h1>{e(title)}</h1> <p class="intro">{e(intro)}</p> {kurz}<ul class="mlist">{lis}</ul> {cmp_}{pairs_}'
                 f'<h2 class="h3 mt">Andere Merkmale</h2> <ul class="morelinks">{ol}<li><a href="{R}merkmale/index.html">Alle Merkmale ansehen</a></li></ul> </div> </section> ' + gearband(R, "Zum Bestimmen im Garten", gear_for(SP[items[0][0]]["grp"], slug), defer=True) + '</main> ' + footer(R))
         write(f"merkmale/{slug}/index.html", body)
 

@@ -25,8 +25,8 @@ try:                          # Monat für die statische Vorbelegung (JS korrigi
 except Exception:
     NOW = _dt.datetime.now().month
 NOW = int(os.environ.get("GTK_MONAT", NOW))  # zum Testen: GTK_MONAT=12
-STAND_ISO = "2026-11-19"      # Stand der Inhalte (Byline und dateModified)
-STAND_DE = "19. November 2026"
+STAND_ISO = "2026-12-09"      # Stand der Inhalte (Byline und dateModified)
+STAND_DE = "9. Dezember 2026"
 SISTERS = [("https://vogelkompass.de/", "Vogelkompass: Vögel bestimmen"), ("https://waldtierkompass.de/", "Waldtierkompass: Tiere im Wald"),
            ("https://meereskompass.de/", "Meereskompass: Tiere an der Küste")]
 

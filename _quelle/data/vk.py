@@ -20,7 +20,7 @@ MERKMALE = [
   [("tagpfauenauge", "Rotbraun mit vier großen Augenflecken"), ("admiral", "Samtschwarz mit roter Binde und weißen Flecken"), ("zitronenfalter", "Männchen leuchtend zitronengelb"), ("taubenschwaenzchen", "Schwirrt wie ein Kolibri vor Blüten")]),
  ("gruene-raupe", "Grüne Raupe im Garten", "Grüne Raupe",
   "Grüne Raupen sind gut getarnt. Wo sie sitzen, verrät oft, wer sie sind: im Buchsbaum der Buchsbaumzünsler, im Frühjahr am Obstbaum der Frostspanner, am Kohl der Kohlweißling.",
-  [("buchsbaumzuensler", "Grün mit schwarzem Kopf und schwarzen Streifen, im Buchs"), ("kleiner-frostspanner", "Hellgrün, macht einen Katzenbuckel, am Obstbaum"), ("grosser-kohlweissling", "Gelbgrün mit schwarzen Punkten, in Gruppen am Kohl")]),
+  [("buchsbaumzuensler", "Grün mit schwarzem Kopf und schwarzen Streifen, im Buchs"), ("kleiner-frostspanner", "Hellgrün, macht einen Katzenbuckel, am Obstbaum"), ("grosser-kohlweissling", "Gelbgrün mit schwarzen Punkten, in Gruppen am Kohl"), ("kleiner-kohlweissling", "Samtgrün, einzeln, gut getarnt, am Kohl")]),
  ("winzige-insekten", "Winzige Insekten an Pflanzen", "Winzige Insekten",
   "Sitzen viele winzige Tiere an Triebspitzen oder Blattunterseiten, sind es meist Blattläuse oder die Weiße Fliege. Gute Nachricht: Ihre Fressfeinde sind oft schon da.",
   [("schwarze-bohnenlaus", "Mattschwarz, dichte Kolonien an Triebspitzen"), ("weisse-fliege", "Weiß, fliegt bei Berührung als Wolke auf"), ("florfliege", "Hellgrün mit goldenen Augen, die Larven fressen Läuse")]),
@@ -46,6 +46,34 @@ MERKMALE = [
   "Kräftig mit großem Kopf und im Frühjahr grünen Seiten ist die Zauneidechse. Zierlich und schlicht braun ist die Waldeidechse. Die Blindschleiche ist auch eine Eidechse, nur ohne Beine.",
   [("zauneidechse", "Kräftig, Männchen im Frühjahr mit grünen Seiten"), ("waldeidechse", "Zierlich, braun mit dunklem Rückenstreifen"), ("blindschleiche", "Ohne Beine, glänzend, kann blinzeln")]),
 ]
+
+# Titel und Beschreibung der Merkmalseiten: die Antwort steht schon in der Suchtreffer-Zeile (Titel höchstens 60, Beschreibung 50 bis 160 Zeichen)
+MERKMAL_SEO = {
+ "roter-kaefer": ("Roter Käfer: Marienkäfer, Feuerwanze oder Lilienhähnchen?", "Roter Käfer mit sieben Punkten: Siebenpunkt-Marienkäfer. Rot-schwarz in Gruppen an Linde oder Hauswand: Feuerwanze, kein Käfer. So erkennst du ihn."),
+ "gelb-schwarz-gestreift": ("Gelb-schwarz gestreift: Wespe, Schwebfliege oder Hornisse?", "Steht es still in der Luft: Schwebfliege. Rund und pelzig: Hummel. Schlank und bräunlich: Honigbiene. Rotbrauner Kopf: Hornisse. Schmale Taille: Wespe."),
+ "schnecke-im-garten": ("Schnecke im Garten: Schädling oder Helfer? Arten erkennen", "Einfarbig orange bis braun: Spanische Wegschnecke, der Salatfresser. Getigert: Tigerschnegel, ein Helfer. Mit Haus: Weinberg- oder Bänderschnecke."),
+ "weisser-schmetterling": ("Weißer Schmetterling: Kohlweißling, Zitronenfalter, Zünsler?", "Weiß mit großen schwarzen Flügelspitzen: Großer Kohlweißling. Grünlich weiß: Zitronenfalter. Weiß mit braunem Rand, nachts am Licht: Buchsbaumzünsler."),
+ "bunter-schmetterling": ("Bunter Falter: Tagpfauenauge, Admiral oder Zitronenfalter?", "Vier Augen auf rotbraunem Grund: Tagpfauenauge. Schwarz mit roter Binde: Admiral. Leuchtend gelb: Zitronenfalter. Schwirrend wie ein Kolibri: Taubenschwänzchen."),
+ "gruene-raupe": ("Grüne Raupe: Kohlweißling, Frostspanner oder Zünsler?", "Grüne Raupe im Buchs: Buchsbaumzünsler. Am Obstbaum im Frühjahr: Kleiner Frostspanner. Am Kohl: Kohlweißling, in Gruppen der Große. Mit Kurzvergleich."),
+ "winzige-insekten": ("Winzige Insekten an Pflanzen: Blattläuse oder Weiße Fliege?", "Viele winzige Tiere an Triebspitzen oder Blattunterseiten sind meist Blattläuse oder Weiße Fliegen. Gute Nachricht: Ihre Fressfeinde sind oft schon da."),
+ "gruen-glaenzender-kaefer": ("Grün glänzender Käfer: Goldlaufkäfer oder Rosenkäfer?", "Groß, goldgrün, am Boden unterwegs: Goldlaufkäfer. Auf einer Blüte: Rosenkäfer. Klein mit grünem Halsschild im Juni: Gartenlaubkäfer. Mit Kurzvergleich."),
+ "dunkles-krabbeltier": ("Dunkles Krabbeltier: Ohrwurm, Assel oder Rüsselkäfer?", "Zange am Hinterleib: Ohrwurm. Grau und gepanzert: Assel. Mit Rüssel: Dickmaulrüssler. Weißes Kreuz auf dem Rücken: Gartenkreuzspinne. So erkennst du sie."),
+ "langes-tier-ohne-beine": ("Langes Tier ohne Beine: Blindschleiche oder Regenwurm?", "Glänzt und blinzelt es: Blindschleiche. Rötlich und geringelt: Regenwurm. Gelbe Flecken hinter dem Kopf: die harmlose Ringelnatter."),
+ "tiere-am-teich": ("Tiere am Gartenteich: Kröte, Frosch, Molch oder Natter?", "Warzig und braun: Erdkröte. Glatt mit dunklem Fleck hinter dem Auge: Grasfrosch. Wellenkamm im Frühjahr: Teichmolch. Wer sitzt am Gartenteich?"),
+ "kleine-saeugetiere": ("Säugetier im Garten: Igel, Marder, Maulwurf oder Fuchs?", "Nachts schnaufend: Igel. Hügel im Rasen: Maulwurf oder Schermaus. Poltert es nachts auf dem Dach: Steinmarder oder Siebenschläfer. Säugetiere erkennen."),
+ "schwarze-hummel": ("Schwarze Hummel: Steinhummel, Erdhummel oder Holzbiene?", "Ganz schwarz mit blauen Flügeln: Holzbiene. Schwarz mit rotem Ende: Steinhummel. Gelbe Binden und weißes Ende: Erdhummel. Mit Kurzvergleich."),
+ "eidechse-im-garten": ("Eidechse im Garten: Zauneidechse oder Waldeidechse?", "Kräftig, großer Kopf, im Frühjahr grüne Seiten: Zauneidechse. Zierlich und braun: Waldeidechse. Ohne Beine: Blindschleiche."),
+}
+
+# Ausgebaute Merkmalseiten: Antwort oben (kurz), passende Vergleiche (Slugs aus PAIRS). Der Kurzvergleich entsteht aus den Artdaten.
+MERKMAL_PLUS = {
+ "gruene-raupe": {"kurz": "Sitzt die Raupe im Buchsbaum, ist es der Buchsbaumzünsler. Am Obstbaum im Frühjahr ist es der Kleine Frostspanner. Am Kohl frisst ein Kohlweißling: in Gruppen der Große, einzeln der Kleine.",
+                  "pairs": ["grosser-oder-kleiner-kohlweissling"]},
+ "schwarze-hummel": {"kurz": "Ganz schwarz mit blau schimmernden Flügeln ist die Blauschwarze Holzbiene, keine Hummel. Schwarz mit rotem Hinterleibsende ist die Steinhummel, mit gelben Binden und weißem Ende die Dunkle Erdhummel.",
+                     "pairs": ["holzbiene-oder-erdhummel", "erdhummel-oder-honigbiene"]},
+ "gruen-glaenzender-kaefer": {"kurz": "Groß, ganz goldgrün und am Boden unterwegs ist der Goldlaufkäfer. Sitzt der Käfer auf einer Blüte, ist es der Rosenkäfer. Klein, mit grünem Halsschild und braunen Flügeldecken, ist es im Juni der Gartenlaubkäfer.",
+                              "pairs": ["gartenlaubkaefer-oder-maikaefer", "rosenkaefer-oder-maikaefer"]},
+}
 
 # ---------------------------------------------------------------- Ratgeber
 RATGEBER = {

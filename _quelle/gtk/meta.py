@@ -9,6 +9,7 @@ import shutil
 from data.more import PAIRS
 from data.species import GROUP_FORMS, ROLE, S
 from data.vk import MERKMALE
+from data.winter import WINTER
 from gtk.components import act_text
 from gtk.config import BASE, IS_KEYS, MS, NAMES, OUT, SITE, SP, STAND_ISO, STATIC
 from gtk.util import e, write
@@ -23,7 +24,7 @@ def meta_files():
         looks = " ".join(NAMES[p[2] if p[1] == s["key"] else p[1]] for p in PAIRS if s["key"] in (p[1], p[2]))
         idx.append([s["name"], s["key"], f'{s["name"]} {s["latin"]} {s["alias"]}', looks, f'{s["grp"]} {GROUP_FORMS[s["grp"]]} {ROLE[s["role"]]}|{s["short"]}|{act_text(s)}'])
     write("search.json", json.dumps(idx, ensure_ascii=False))
-    urls = ["", "arten/", "ausruestung/", "bildnachweis/", "datenschutz/", "impressum/", "schadbilder/", "unterscheiden/", "gartenjahr/", "merkmale/", "groessen/", "ratgeber/schnecken/", "ratgeber/nuetzlinge/", "geschenke/", "ueber/", "links/", "insektensommer/"]
+    urls = ["", "arten/", "ausruestung/", "bildnachweis/", "datenschutz/", "impressum/", "schadbilder/", "unterscheiden/", "gartenjahr/", "merkmale/", "groessen/", "ratgeber/schnecken/", "ratgeber/nuetzlinge/"] + [f"ratgeber/{w}/" for w in WINTER] + ["geschenke/", "ueber/", "links/", "insektensommer/"]
     urls += [f"merkmale/{m[0]}/" for m in MERKMALE]
     urls += [f"arten/{s['key']}/" for s in S] + [f"unterscheiden/{p[0]}/" for p in PAIRS] + [f"gartenjahr/{m}/" for m in MS]
     write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"  <url><loc>{BASE}{u}</loc><lastmod>{STAND_ISO}</lastmod></url>\n" for u in urls) + "</urlset>\n")
@@ -43,6 +44,7 @@ def page_llms():
          f"- [Nach Größe]({BASE}groessen/)", f"- [Gartenjahr]({BASE}gartenjahr/): welche Tiere in welchem Monat aktiv sind", "",
          "## Im Garten",
          f"- [Nützlinge fördern]({BASE}ratgeber/nuetzlinge/)", f"- [Schnecken ohne Gift loswerden]({BASE}ratgeber/schnecken/)",
+         *[f"- [{d['title']}]({BASE}ratgeber/{w}/)" for w, d in WINTER.items()],
          f"- [Insektensommer: Insekten zählen]({BASE}insektensommer/)", f"- [Ausrüstung]({BASE}ausruestung/)", f"- [Geschenke für Gartenfreunde]({BASE}geschenke/)", "",
          "## Merkmale"] + [f"- [{t}]({BASE}merkmale/{s}/)" for s, t, *_ in MERKMALE] + ["", "## Arten"] + \
         [f"- [{s['name']}]({BASE}arten/{s['key']}/): {s['short']}" for s in sorted(S, key=lambda x: x["name"])] + ["", "## Vergleiche"] + \

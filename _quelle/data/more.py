@@ -12,6 +12,16 @@ PAIRS = [
    ("Halsschild", "schwarz mit zwei weißen Flecken vorn", "weißlich mit schwarzem M oder W"),
    ("Herkunft", "heimisch", "aus Ostasien eingeschleppt")],
   "Weißer Halsschild mit dunklem M? Dann ist es der Asiatische Marienkäfer."),
+ ("feuerwanze-oder-marienkaefer", "feuerwanze", "siebenpunkt-marienkaefer",
+  "Rot-schwarz sehen beide aus, doch die Feuerwanze ist kein Käfer, sondern eine Wanze. Sitzen viele zusammen an einer Linde oder Hauswand, ist es die Feuerwanze.",
+  "Viele rot-schwarze Tiere in Gruppen an Linde oder Hauswand: Feuerwanze. Ein roter Käfer mit sieben Punkten: Marienkäfer.",
+  [("Tiergruppe", "Wanze mit Saugrüssel, kein Käfer", "Käfer"),
+   ("Muster", "rot mit schwarzem Muster und zwei runden schwarzen Flecken", "rote Flügeldecken mit genau sieben schwarzen Punkten"),
+   ("Größe", "0,8 bis 1,2 cm", "5 bis 8 mm"),
+   ("Wo", "am Fuß von Linden, an Malven, Stockrosen und sonnigen Hauswänden, oft in dichten Gruppen", "in Beeten, an Rosen und Obstbäumen, überall, wo Blattläuse sitzen"),
+   ("Nahrung", "Samen von Linden und Malvengewächsen", "Blattläuse"),
+   ("Im Garten", "harmlos, richtet keinen Schaden an", "Nützling, vertilgt mit seinen Larven Hunderte Blattläuse")],
+  "Sitzen viele rot-schwarze Tiere zusammen am Stamm einer Linde, sind es Feuerwanzen und keine Käfer."),
  ("hainschwebfliege-oder-wespe", "hainschwebfliege", "wespe",
   "Schwebfliegen tun nur gefährlich. Sie haben zwei Flügel, keine Wespentaille und können nicht stechen.",
   "Schwebfliegen haben nur zwei Flügel und keine Taille. Sie stehen in der Luft und stechen nicht.",
@@ -120,6 +130,26 @@ PAIRS = [
    ("Lebensweise", "lebt allein", "lebt im Volk mit Königin")],
   "Blau schimmernde Flügel? Dann ist es die Holzbiene."),
 ]
+
+
+# Titel und Beschreibung der Vergleichsseiten mit der Antwort (Titel höchstens 60, Beschreibung 50 bis 160 Zeichen)
+PAIR_SEO = {
+ "siebenpunkt-marienkaefer-oder-asiatischer-marienkaefer": ("Marienkäfer: Siebenpunkt oder Asiatischer? Punkte und M", "Genau sieben Punkte: Siebenpunkt-Marienkäfer. Weißer Halsschild mit dunklem M: Asiatischer Marienkäfer. So trennst du die beiden sicher."),
+ "feuerwanze-oder-marienkaefer": ("Feuerwanze oder Marienkäfer? Rot-schwarz erkennen", "Viele rot-schwarze Tiere an Linde oder Hauswand sind Feuerwanzen, keine Käfer. Ein roter Käfer mit sieben Punkten ist ein Marienkäfer."),
+ "hainschwebfliege-oder-wespe": ("Schwebfliege oder Wespe? Zwei Flügel, keine Taille", "Steht das Tier still in der Luft, ist es eine harmlose Schwebfliege: zwei Flügel, keine Wespentaille, kein Stachel. So erkennst du den Unterschied."),
+ "tigerschnegel-oder-spanische-wegschnecke": ("Tigerschnegel oder Spanische Wegschnecke? Wer hilft?", "Tigermuster heißt: verschonen, der Tigerschnegel hilft dir. Einfarbig orange oder braun ist die Spanische Wegschnecke, die Salat frisst."),
+ "maulwurf-oder-schermaus": ("Maulwurf oder Schermaus? Am Erdhügel erkennen", "Hoher, runder Hügel: Maulwurf. Flacher Hügel mit Wurzelresten: Schermaus. Der Maulwurf frisst Tiere, die Schermaus Wurzeln."),
+ "erdkroete-oder-grasfrosch": ("Kröte oder Frosch? Haut, Sprung und Laich im Vergleich", "Warzig und langsam: Erdkröte. Glatt und sprungstark: Grasfrosch. Auch am Laich erkennst du beide: Schnüre bei der Kröte, Ballen beim Frosch."),
+ "zauneidechse-oder-waldeidechse": ("Zauneidechse oder Waldeidechse? So erkennst du sie", "Kräftig mit großem Kopf: Zauneidechse, das Männchen im Frühjahr mit grünen Seiten. Zierlich und braun: Waldeidechse, sie bringt lebende Junge zur Welt."),
+ "erdhummel-oder-honigbiene": ("Hummel oder Biene? So erkennst du den Unterschied", "Rund, pelzig und laut brummend ist die Hummel. Die Honigbiene ist schlank, bräunlich und kaum behaart. Größe, Farbe und Nest im Vergleich."),
+ "taubenschwaenzchen-oder-kolibri": ("Kolibri im Garten? Es war ein Taubenschwänzchen", "In Deutschland leben keine wilden Kolibris. Was vor Phlox oder Lavendel schwirrt, ist ein Schmetterling: das Taubenschwänzchen. Mit Vergleich."),
+ "gartenlaubkaefer-oder-maikaefer": ("Maikäfer oder Gartenlaubkäfer? Größe und Flugzeit", "Der Maikäfer ist groß und fliegt im Mai abends, der Gartenlaubkäfer ist klein und schwärmt im Juni mittags. Halsschild und Fühler im Vergleich."),
+ "grosser-oder-kleiner-kohlweissling": ("Großer oder Kleiner Kohlweißling? Flügelspitzen, Raupen", "Große schwarze Flügelspitzen und Raupen in Gruppen: Großer Kohlweißling. Kleiner grauer Fleck, einzelne Eier: Kleiner Kohlweißling."),
+ "blindschleiche-oder-ringelnatter": ("Blindschleiche oder Schlange? Glänzt und blinzelt sie?", "Glatt, glänzend, mit Augenlidern: Blindschleiche, eine Echse ohne Beine. Matt mit gelben Halbmonden am Kopf: die harmlose Ringelnatter."),
+ "hornisse-oder-wespe": ("Hornisse oder Wespe? Größe, Kopf und Kuchentisch", "Groß und rotbraun am Kopf: Hornisse, friedlich und nicht am Kuchen. Klein, schwarz-gelb und an Süßem: Wespe. Alle Unterschiede im Vergleich."),
+ "rosenkaefer-oder-maikaefer": ("Rosenkäfer-Larve oder Engerling? Kompost oder Rasen", "Kriecht die Larve auf dem Rücken und lebt im Kompost, ist es ein nützlicher Rosenkäfer. Ein Maikäfer-Engerling frisst Wurzeln im Rasen."),
+ "holzbiene-oder-erdhummel": ("Schwarze Hummel? Holzbiene oder Erdhummel erkennen", "Ganz schwarz mit blau schimmernden Flügeln: Blauschwarze Holzbiene. Pelzig mit gelben Binden und weißem Ende: Dunkle Erdhummel."),
+}
 
 # ---------------------------------------------------------------- Schadbilder
 # Abschnitt: (id, titel, intro, items[(icon, titel, text, [arten])])

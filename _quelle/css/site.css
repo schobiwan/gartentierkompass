@@ -871,6 +871,10 @@ footer p {
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
 }
 
+.pairs.wide {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr));
+}
+
 .pair {
   background: var(--surface);
   box-shadow: var(--shadow);
@@ -931,7 +935,10 @@ footer p {
 }
 
 .pair .pb {
+  flex-direction: column;
+  flex: 1;
   padding: 14px 18px 18px;
+  display: flex;
 }
 
 .pair h2,.pair h3 {
@@ -956,7 +963,7 @@ footer p {
 
 .pair .pb p {
   color: var(--muted);
-  margin: 0;
+  margin: 0 0 10px;
   font-size: .94rem;
 }
 
@@ -964,7 +971,8 @@ footer p {
   font: 700 .9rem var(--body);
   color: var(--rust);
   text-underline-offset: 3px;
-  margin-top: 10px;
+  align-self: flex-start;
+  margin-top: auto;
   padding: 8px 0;
   text-decoration: underline;
   display: inline-block;

@@ -4,6 +4,7 @@ import json
 from data.more import PAIRS
 from data.species import S
 from data.vk import RATGEBER
+from data.winter import WINTER
 from gtk.config import BASE, SISTERS, SITE
 from gtk.logo import LOGO_SYMBOL
 from gtk.util import e, ver
@@ -44,6 +45,7 @@ def nav(R, cur):
     garten = [("ratgeber/nuetzlinge/index.html", RATGEBER["nuetzlinge"]["nav"], RATGEBER["nuetzlinge"]["navsub"]),
               ("ratgeber/schnecken/index.html", RATGEBER["schnecken"]["nav"], RATGEBER["schnecken"]["navsub"]),
               ("schadbilder/index.html", "Was frisst an meiner Pflanze?", "Vom Schadbild zum Verursacher"),
+              *[(f"ratgeber/{w}/index.html", d["nav"], d["navsub"]) for w, d in WINTER.items()],
               ("insektensommer/index.html", "Insektensommer", "Insekten zählen im Juni und August"),
               ("ausruestung/index.html#lebensraum", "Nisthilfen und Igelhaus", "Unterschlupf für Helfer"),
               ("ausruestung/index.html", "Lupe, Bücher und Schutz", "Alle Ausrüstungstipps"),
@@ -71,7 +73,7 @@ def footer(R, script="app.js"):
         f'<li><a href="{h if h.startswith("http") else R + h}"{" rel=\"noopener\"" if h.startswith("http") else ""}>{e(t)}</a></li>' for h, t in items) + '</ul></nav>'
     c1 = [("index.html#arten", "Nach Name oder Aussehen"), ("merkmale/index.html", "Nach Farbe und Merkmal"), ("schadbilder/index.html", "Nach Fraßspuren"),
           ("unterscheiden/index.html", "Ähnliche Tiere unterscheiden"), ("groessen/index.html", "Nach Größe"), ("arten/index.html", "Alle Arten von A bis Z")]
-    c2 = [("ratgeber/nuetzlinge/index.html", "Nützlinge fördern"), ("ratgeber/schnecken/index.html", "Schnecken ohne Gift"), ("insektensommer/index.html", "Insektensommer: Insekten zählen"), ("schadbilder/index.html", "Was frisst an meiner Pflanze?"),
+    c2 = [("ratgeber/nuetzlinge/index.html", "Nützlinge fördern"), ("ratgeber/schnecken/index.html", "Schnecken ohne Gift"), *[(f"ratgeber/{w}/index.html", d["nav"]) for w, d in WINTER.items()], ("insektensommer/index.html", "Insektensommer: Insekten zählen"), ("schadbilder/index.html", "Was frisst an meiner Pflanze?"),
           ("ausruestung/index.html", "Ausrüstung"), ("geschenke/index.html", "Geschenke für Gartenfreunde")]
     c3 = [("gartenjahr/index.html", "Gartenjahr und Kalender"), ("links/index.html", "Weiterführende Websites")] + [(u, t) for u, t in SISTERS]
     c4 = [("ueber/index.html", f"Über den {SITE}"), ("impressum/index.html", "Impressum"), ("datenschutz/index.html", "Datenschutz"), ("bildnachweis/index.html", "Bildnachweis und Lizenzen")]

@@ -4,6 +4,7 @@ import math
 from data.more import HOME_GEAR, PAIRS
 from data.species import GROUPS, HABS, S
 from data.vk import MERKMALE
+from data.winter import WINTER
 from gtk.components import GENERIC_GEAR, card, cred_pop, cred_short, gearband, product
 from gtk.config import AUTHOR, ACT, BASE, MN, NOW, ORG_ID, PHOTOS, PLATE, POPRANK, SITE, SIZES, SP, SPOT
 from gtk.layout import ADNOTE, crumbs, footer, head, nav, SEARCH_ICO
@@ -64,6 +65,8 @@ def page_home():
                f'<li><a href="merkmale/index.html"><b>Nach Aussehen bestimmen</b><span>Roter Käfer, grüne Raupe, weißer Schmetterling: {len(MERKMALE)} Merkmale führen zur Art.</span></a></li>'
                f'<li><a href="ratgeber/nuetzlinge/index.html"><b>Nützlinge fördern</b><span>Wildbienenhotel, Igelhaus, Totholz und Teich: so holst du Helfer in den Garten.</span></a></li>'
                f'<li><a href="ratgeber/schnecken/index.html"><b>Schnecken ohne Gift</b><span>Schneckenzaun, Absammeln, Nematoden und Laufenten im Vergleich.</span></a></li>'
+               f'<li><a href="ratgeber/igel-im-winter/index.html"><b>Igel im Winter</b><span>Wann ein Igel Hilfe braucht und wann du ihn besser in Ruhe lässt.</span></a></li>'
+               f'<li><a href="ratgeber/insekten-ueberwintern/index.html"><b>Insekten im Winter</b><span>Wo Marienkäfer, Hummeln und Falter überwintern und was du im Garten lassen solltest.</span></a></li>'
                f'<li><a href="insektensommer/index.html"><b>Insektensommer</b><span>Im Juni und August Insekten zählen: die häufigsten Arten und eine Zählkarte zum Ausdrucken.</span></a></li>'
                f'<li><a href="groessen/index.html"><b>Größenvergleich</b><span>Von der Blattlaus bis zum Steinmarder auf einer Skala.</span></a></li>'
                f'<li><a href="ausruestung/index.html"><b>Ausrüstung</b><span>Nützlinge, Schneckenzaun, Nisthilfen und Lupe für einen naturnahen Garten.</span></a></li>'

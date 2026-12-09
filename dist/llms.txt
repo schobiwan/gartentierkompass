@@ -1,6 +1,6 @@
 # Gartentierkompass
 
-> Tiere im Garten erkennen: 55 typische Gartentiere mit Foto, Merkmalen, Rolle im Garten (Nützling, Bestäuber, Schädling) und Vorkommen im Jahresverlauf, 14 Vergleiche ähnlicher Arten, Schadbilder und Ratgeber für naturnahes Gärtnern ohne Gift. Privates, unabhängiges Angebot von Nico Schober aus Bremen. Fotos von Wikimedia Commons, Steckbriefe abgeglichen mit Bestimmungsliteratur und Wikipedia.
+> Tiere im Garten erkennen: 55 typische Gartentiere mit Foto, Merkmalen, Rolle im Garten (Nützling, Bestäuber, Schädling) und Vorkommen im Jahresverlauf, 15 Vergleiche ähnlicher Arten, Schadbilder und Ratgeber für naturnahes Gärtnern ohne Gift. Privates, unabhängiges Angebot von Nico Schober aus Bremen. Fotos von Wikimedia Commons, Steckbriefe abgeglichen mit Bestimmungsliteratur und Wikipedia.
 
 Sprache: Deutsch. Angaben zu Vorkommen sind grobe Richtwerte für Deutschland.
 
@@ -15,6 +15,8 @@ Sprache: Deutsch. Angaben zu Vorkommen sind grobe Richtwerte für Deutschland.
 ## Im Garten
 - [Nützlinge fördern](https://gartentierkompass.de/ratgeber/nuetzlinge/)
 - [Schnecken ohne Gift loswerden](https://gartentierkompass.de/ratgeber/schnecken/)
+- [Igel im Winter: wann helfen, wann nicht?](https://gartentierkompass.de/ratgeber/igel-im-winter/)
+- [Wo überwintern Insekten im Garten?](https://gartentierkompass.de/ratgeber/insekten-ueberwintern/)
 - [Insektensommer: Insekten zählen](https://gartentierkompass.de/insektensommer/)
 - [Ausrüstung](https://gartentierkompass.de/ausruestung/)
 - [Geschenke für Gartenfreunde](https://gartentierkompass.de/geschenke/)
@@ -94,6 +96,7 @@ Sprache: Deutsch. Angaben zu Vorkommen sind grobe Richtwerte für Deutschland.
 
 ## Vergleiche
 - [Siebenpunkt-Marienkäfer oder Asiatischer Marienkäfer?](https://gartentierkompass.de/unterscheiden/siebenpunkt-marienkaefer-oder-asiatischer-marienkaefer/)
+- [Feuerwanze oder Siebenpunkt-Marienkäfer?](https://gartentierkompass.de/unterscheiden/feuerwanze-oder-marienkaefer/)
 - [Hainschwebfliege oder Gemeine Wespe?](https://gartentierkompass.de/unterscheiden/hainschwebfliege-oder-wespe/)
 - [Tigerschnegel oder Spanische Wegschnecke?](https://gartentierkompass.de/unterscheiden/tigerschnegel-oder-spanische-wegschnecke/)
 - [Maulwurf oder Schermaus?](https://gartentierkompass.de/unterscheiden/maulwurf-oder-schermaus/)

@@ -15,6 +15,7 @@ from gtk.pages_species import page_species
 from gtk.pages_home import page_home, page_arten
 from gtk.pages_bestimmen import page_pairs, page_damage, page_merkmale, page_sizes
 from gtk.pages_garten import page_year, page_gear, page_ratgeber, page_gifts, page_insektensommer
+from gtk.pages_winter import page_winter
 from gtk.pages_info import legal_pages, page_about, page_links
 
 
@@ -43,7 +44,7 @@ def main():
         page_species(s)
     page_home(); page_arten()
     page_pairs(); page_damage(); page_merkmale(); page_sizes()
-    page_year(); page_gear(); page_ratgeber(); page_gifts(); page_insektensommer()
+    page_year(); page_gear(); page_ratgeber(); page_winter(); page_gifts(); page_insektensommer()
     legal_pages(); page_about(); page_links()
     page_llms(); meta_files()
     if not PREVIEW:
