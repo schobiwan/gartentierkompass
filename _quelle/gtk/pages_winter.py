@@ -1,4 +1,4 @@
-"""Winterseiten: Igel im Winter, Überwinterung von Insekten (Quellen: NABU, siehe data/winter.py)."""
+"""Winterseiten: Igel im Winter, Überwinterung von Insekten, Marienkäfer im Haus, Tiere im Weihnachtsbaum (Quellen: siehe data/winter.py)."""
 
 from data.winter import QUELLEN_STAND, WINTER
 from gtk.config import AUTHOR, ORG_ID, SITE, SP, STAND_DE, STAND_ISO
@@ -38,7 +38,7 @@ def page_winter():
         more = "".join(f'<li><a href="{R}{h}index.html"><b>{e(t)}</b><span>{e(x)}</span></a></li>' for h, t, x in d["more"])
         src = "".join(f'<li><a href="{u}" target="_blank" rel="noopener">{e(t)}{NEWWIN}</a></li>' for t, u in d["sources"])
         ld = [{"@context": "https://schema.org", "@type": "Article", "headline": d["title"], "inLanguage": "de-DE", "author": AUTHOR, "publisher": {"@id": ORG_ID},
-               "datePublished": PUBLISHED, "dateModified": STAND_ISO, "citation": [u for _, u in d["sources"]]},
+               "datePublished": d.get("published", PUBLISHED), "dateModified": STAND_ISO, "citation": [u for _, u in d["sources"]]},
               {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in d["faq"]]}]
         body = (head(R, fit_title(d["title"]), d["desc"], f"ratgeber/{slug}/", "article", ld=ld) + nav(R, "garten") +
                 '<main id="main" tabindex="-1"> ' + crumbs(R, [("Im Garten", "ratgeber/nuetzlinge/"), (d["nav"], f"ratgeber/{slug}/")]) +
@@ -48,5 +48,5 @@ def page_winter():
                 f'<section class="block" id="fragen" aria-labelledby="h-faq"> <div class="wrap"> <h2 id="h-faq">Häufige Fragen</h2> <div class="faq">{faq}</div> </div> </section> '
                 f'<section class="block" aria-labelledby="h-mehr"> <div class="wrap"> <h2 id="h-mehr">Mehr dazu</h2> <ul class="explore">{more}</ul> </div> </section> '
                 f'<section class="block" id="quellen" aria-labelledby="h-quellen"> <div class="wrap"> <h2 id="h-quellen">Quellen</h2> <ul class="morelinks">{src}</ul> '
-                f'<p class="stand">Quellen abgerufen am {QUELLEN_STAND}. Von <a href="{R}ueber/index.html" rel="author">Nico Schober</a> · Stand: {STAND_DE}. {e(d.get("hinweis", ""))}</p> </div> </section> </main> ' + footer(R))
+                f'<p class="stand">Quellen abgerufen am {d.get("abgerufen", QUELLEN_STAND)}. Von <a href="{R}ueber/index.html" rel="author">Nico Schober</a> · Stand: {STAND_DE}. {e(d.get("hinweis", ""))}</p> </div> </section> </main> ' + footer(R))
         write(f"ratgeber/{slug}/index.html", body)

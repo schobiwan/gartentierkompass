@@ -67,6 +67,8 @@ def page_home():
                f'<li><a href="ratgeber/schnecken/index.html"><b>Schnecken ohne Gift</b><span>Schneckenzaun, Absammeln, Nematoden und Laufenten im Vergleich.</span></a></li>'
                f'<li><a href="ratgeber/igel-im-winter/index.html"><b>Igel im Winter</b><span>Wann ein Igel Hilfe braucht und wann du ihn besser in Ruhe lässt.</span></a></li>'
                f'<li><a href="ratgeber/insekten-ueberwintern/index.html"><b>Insekten im Winter</b><span>Wo Marienkäfer, Hummeln und Falter überwintern und was du im Garten lassen solltest.</span></a></li>'
+               f'<li><a href="ratgeber/marienkaefer-in-der-wohnung-im-winter/index.html"><b>Marienkäfer im Haus</b><span>Warum die warme Wohnung kein Winterquartier ist und wie du den Käfern hilfst.</span></a></li>'
+               f'<li><a href="ratgeber/insekten-im-weihnachtsbaum/index.html"><b>Tiere im Weihnachtsbaum</b><span>Wer mit dem Baum ins Haus kommt, ob es gefährlich ist und was vorher hilft.</span></a></li>'
                f'<li><a href="insektensommer/index.html"><b>Insektensommer</b><span>Im Juni und August Insekten zählen: die häufigsten Arten und eine Zählkarte zum Ausdrucken.</span></a></li>'
                f'<li><a href="groessen/index.html"><b>Größenvergleich</b><span>Von der Blattlaus bis zum Steinmarder auf einer Skala.</span></a></li>'
                f'<li><a href="ausruestung/index.html"><b>Ausrüstung</b><span>Nützlinge, Schneckenzaun, Nisthilfen und Lupe für einen naturnahen Garten.</span></a></li>'

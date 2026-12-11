@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
-# Winterseiten: Igel im Winter, Überwinterung von Insekten.
-# Jede Aussage stammt aus den unten genannten NABU-Seiten (abgerufen am 9. Dezember 2026). Nichts ergänzen, was dort nicht steht.
+# Winterseiten: Igel im Winter, Überwinterung von Insekten, Marienkäfer im Haus, Tiere im Weihnachtsbaum.
+# Jede Aussage stammt aus den bei der Seite genannten Quellen (Igel- und Insektenseite: NABU, abgerufen am 9. Dezember 2026; die beiden Seiten vom 11. Dezember 2026 haben ihr eigenes "abgerufen"). Nichts ergänzen, was dort nicht steht.
 
 QUELLEN_STAND = "9. Dezember 2026"
 
@@ -9,6 +9,13 @@ N_IGEL_WINTER = "https://www.nabu.de/aktiv-werden/naturnah-gaertnern/tiere-im-ga
 N_IGEL_PORTRAET = "https://www.nabu.de/natur-und-artenwissen/saeugetiere/portraets-saeugetiere/der-igel-im-portraet"
 N_INSEKTEN = "https://www.nabu.de/umwelt-und-ressourcen/oekologisch-leben/balkon-und-garten/tiere/insekten/25090.html"
 N_QUARTIERE = "https://www.nabu.de/aktiv-werden/naturnah-gaertnern/tiere-im-garten/winterquartiere-im-garten"
+N_INVASION = "https://www.nabu.de/natur-und-artenwissen/insekten/kaefer/invasion-der-gluecksbringer"
+U_MARIENKAEFER = "https://utopia.de/ratgeber/marienkaefer-ueberwintern-so-ueberstehen-sie-die-kalte-jahreszeit_211174/"
+OEKOTEST_MK = "https://www.oekotest.de/bauen-wohnen/marienkaefer-in-der-wohnung-so-helfen-sie-den-tieren_10932_1.html"
+BZ_NABU_MK = "https://www.berliner-zeitung.de/article/berlin-nabu-naturschutzbund-insekten-warum-gerade-so-viele-marienkaefer-unterwegs-sind-ueberwinterung-2152276"
+H24_BAUM = "https://www.heidelberg24.de/ratgeber/weihnachtsbaum-aufstellen-vorher-unbedingt-kraeftig-schuetteln-zr-94087430.html"
+UIB_BAUM = "https://www.uib.no/node/36511"
+BK_BAUM = "https://www.berliner-kurier.de/article/milben-laeuse-zecken-spinnen-jeder-weihnachtsbaum-bringt-25000-tierchen-ins-haus-aber-wie-gefaehrlich-ist-das-199305"
 N_WINTER = "https://www.nabu.de/umwelt-und-ressourcen/oekologisch-leben/balkon-und-garten/pflege/saisonal/winter/23324.html"
 
 # Pro Seite: title, nav, navsub, desc, intro, kurz, sections, faq, species (Artseiten, die auf die Seite verweisen), more, sources.
@@ -85,11 +92,100 @@ WINTER = {
           ("Hilft ein Insektenhotel beim Überwintern?", "Eine Insektennisthilfe nennt der NABU als guten Winterschlafplatz. Hohle Stängel und Blattachsen helfen aber wesentlich mehr Arten als die üblichen Insektenhotels.")],
   "species": ["siebenpunkt-marienkaefer", "asiatischer-marienkaefer", "florfliege", "erdhummel", "steinhummel", "zitronenfalter", "tagpfauenauge", "goldlaufkaefer", "ohrwurm"],
   "more": [("ratgeber/igel-im-winter/", "Igel im Winter", "Wann ein Igel Hilfe braucht und wann nicht."),
+           ("ratgeber/marienkaefer-in-der-wohnung-im-winter/", "Marienkäfer im Haus", "Was tun, wenn Marienkäfer im Winter in der Wohnung sitzen."),
+           ("ratgeber/insekten-im-weihnachtsbaum/", "Tiere im Weihnachtsbaum", "Wer im Winter mit dem Baum ins Haus kommt."),
            ("gartenjahr/dezember/", "Der Garten im Dezember", "Wer jetzt unterwegs ist und was zu tun ist."),
            ("ratgeber/nuetzlinge/", "Nützlinge fördern", "Wildbienenhotel, Totholz und heimische Blumen."),
            ("insektensommer/", "Insektensommer", "Im Sommer Insekten zählen und dem NABU melden.")],
   "sources": [("NABU: Ruhepause für Sechsbeiner – So überwintern Insekten im Garten", N_INSEKTEN),
               ("NABU: Winterquartiere im Garten", N_QUARTIERE),
               ("NABU: Winter im Garten – Stängel als Insekten-Winterquartiere", N_WINTER)],
+ },
+ "marienkaefer-in-der-wohnung-im-winter": {
+  "title": "Marienkäfer im Haus im Winter: Was tun?",
+  "nav": "Marienkäfer im Haus", "navsub": "Was tun, wenn sie in der Wohnung sitzen",
+  "desc": "Marienkäfer in der Wohnung im Winter: warum es dort zu warm für sie ist, wann du sie in Ruhe lässt, wie du sie nach draußen bringst und was vorbeugt.",
+  "published": "2026-12-11", "abgerufen": "11. Dezember 2026",
+  "intro": "Im Dezember krabbelt ein Marienkäfer über die Fensterbank? Dann hat er sich im falschen Quartier niedergelassen. Hier steht, warum die Wohnung für ihn nicht taugt und wie du ihm hilfst, ohne ihn zu stören.",
+  "kurz": "Eine warme Wohnung ist ein schlechtes Winterquartier: Marienkäfer brauchen es kühl und frostfrei. Entdeckst du sie mitten im Winter, lässt du sie am besten in Ruhe und setzt sie bei milderem Wetter vorsichtig nach draußen an einen geschützten Platz.",
+  "sections": [
+   ("warum", "Warum taugt die Wohnung nicht als Winterquartier?",
+    "Im Herbst suchen Marienkäfer Verstecke für die kalte Jahreszeit. In die Wohnung gelangen sie laut NABU eher zufällig, etwa durch offene Fenster.",
+    "tips", [("Zu warm und zu trocken", "Wohnungen sind nach Angaben von ÖKO-TEST zu warm und zu trocken. Die Käfer brauchen eine kühle, frostfreie Umgebung."),
+             ("Wärme weckt sie auf", "Bei lang anhaltend hohen Temperaturen wachen Marienkäfer aus dem Winterschlaf auf. Eine Sprecherin des NABU Berlin sagt: Sobald die Heizung läuft, werden die Käfer aktiv."),
+             ("Zu wenig Futter", "Sind sie wach, verbrauchen sie viel Energie, finden in der Wohnung aber kaum Nahrung. Sie können deshalb verhungern."),
+             ("Auch Topfpflanzen bringen sie mit", "Über Blumentöpfe, die im Winter ins Haus geholt werden, können Marienkäfer unbemerkt hereinkommen."),
+             ("Draußen sitzen sie besser", "Natürliche Quartiere sind Mauerritzen, Dachsparren, Steine, Laubhaufen und Rinde. Im Garten nutzen sie auch hohle Stängel.")], ""),
+   ("tun", "Was du tun kannst", "",
+    "tips", [("Mitten im Winter: in Ruhe lassen", "Wer Marienkäfer erst mitten im Winter in der Wohnung entdeckt, lässt sie laut ÖKO-TEST am besten in Ruhe und setzt sie wieder nach draußen, sobald es dort wärmer wird. Die Sprecherin des NABU Berlin rät allgemein, die Käfer zu dulden."),
+             ("Vorsichtig nach draußen bringen", "Du kannst einen Käfer mit der Hand, einem Blatt Papier oder einer abgedeckten Schale aufnehmen und an einen geschützten Ort im Garten oder in der Natur setzen, etwa in einen Laubhaufen, an eine Steinmauer oder ins Gebüsch."),
+             ("Ohne Garten", "Dann hilft ein ruhiger Platz in einem nahen Park. Auf dem Balkon bietet ein Topf mit Laub oder Pflanzenresten ein Notquartier."),
+             ("Nicht absaugen", "Eine BUND-Expertin warnt in dem ÖKO-TEST-Beitrag: Selbst bei wenig Saugkraft überleben die Käfer das in der Regel nicht."),
+             ("Fliegengitter beugen vor", "Wer keine Marienkäfer in der Wohnung möchte, kann Fliegengitter oder Insektenschutzgitter an den Fenstern anbringen."),
+             ("Draußen Quartiere lassen", "Laubhaufen, Mulch aus Herbstlaub, Totholz, morsche Rinde und wilde Gartenecken bieten ihnen Verstecke. Marienkäfer, die draußen überwintern, belässt du möglichst am Fundort.")],
+    "Der Rat, die Käfer nach draußen zu setzen, gilt für Tiere in der Wohnung. Wo im Garten schon welche überwintern, lässt du sie, wo sie sind."),
+  ],
+  "faq": [("Können Marienkäfer in der Wohnung überwintern?", "Eher nicht. Wohnungen sind zu warm und zu trocken, die Käfer verbrauchen zu viel Energie und finden kaum Nahrung. Sie können dann verhungern."),
+          ("Was mache ich mit einem Marienkäfer in der Wohnung im Dezember?", "Am besten lässt du ihn in Ruhe und setzt ihn nach draußen, sobald es dort wärmer wird. Ein Tier, das dich stört, nimmst du vorsichtig auf und bringst es an einen geschützten Ort im Garten."),
+          ("Wie halte ich Marienkäfer von der Wohnung fern?", "Mit Fliegengittern oder Insektenschutzgittern an den Fenstern. Außerdem können Marienkäfer mit Topfpflanzen ins Haus kommen, die im Winter hereingeholt werden."),
+          ("Darf ich Marienkäfer mit dem Staubsauger entfernen?", "Davon rät eine BUND-Expertin ab: Selbst bei wenig Saugkraft überleben die Tiere das in der Regel nicht."),
+          ("Wo überwintern Marienkäfer draußen?", "In Mauerritzen, Dachsparren, Laubhaufen, unter Steinen und Rinde und in hohlen Stängeln.")],
+  "hinweis": "Die Quellen unterscheiden sich im Detail, etwa beim richtigen Zeitpunkt zum Aussetzen. Übernommen ist, was mehrere Beiträge stützen oder ein Beitrag klar nennt.",
+  "species": ["siebenpunkt-marienkaefer", "asiatischer-marienkaefer"],
+  "more": [("arten/siebenpunkt-marienkaefer/", "Siebenpunkt-Marienkäfer", "Steckbrief mit Foto, Merkmalen und Tipps."),
+           ("arten/asiatischer-marienkaefer/", "Asiatischer Marienkäfer", "Steckbrief mit Foto, Merkmalen und Tipps."),
+           ("unterscheiden/siebenpunkt-marienkaefer-oder-asiatischer-marienkaefer/", "Siebenpunkt oder Asiatischer Marienkäfer?", "Die Unterschiede im direkten Vergleich."),
+           ("ratgeber/insekten-ueberwintern/", "Insekten überwintern", "Wo Marienkäfer, Hummeln und Falter im Garten überwintern."),
+           ("gartenjahr/dezember/", "Der Garten im Dezember", "Wer jetzt unterwegs ist und was zu tun ist."),
+           ("ratgeber/nuetzlinge/", "Nützlinge fördern", "Totholz, Laubhaufen und Nisthilfen für Helfer im Garten."),
+           ("", "Alle Tiere im Garten bestimmen", "Zur Startseite mit Suche, Fotos und Merkmalen.")],
+  "sources": [("Utopia: Marienkäfer überwintern – so überstehen sie die kalte Jahreszeit", U_MARIENKAEFER),
+              ("ÖKO-TEST: Marienkäfer in der Wohnung – so helfen Sie den Tieren", OEKOTEST_MK),
+              ("Berliner Zeitung: Warum gerade so viele Marienkäfer unterwegs sind (mit Aussagen des NABU Berlin)", BZ_NABU_MK),
+              ("NABU: Viele Marienkäfer sind jetzt auf Winterquartiersuche", N_INVASION),
+              ("NABU: Ruhepause für Sechsbeiner – So überwintern Insekten im Garten", N_INSEKTEN)],
+ },
+ "insekten-im-weihnachtsbaum": {
+  "title": "Tiere im Weihnachtsbaum: Wer krabbelt da?",
+  "nav": "Tiere im Weihnachtsbaum", "navsub": "Wer mit dem Baum ins Haus kommt",
+  "desc": "Insekten im Weihnachtsbaum: Welche Kleintiere mit dem Baum ins Haus kommen, ob sie gefährlich sind und wie Ausschütteln und Zwischenlagern helfen.",
+  "published": "2026-12-11", "abgerufen": "11. Dezember 2026",
+  "intro": "Kaum steht der Baum im warmen Wohnzimmer, krabbelt es: Milben, winzige Läuse, manchmal eine kleine Spinne. Meist sind die Tiere harmlos. Hier steht, wer da mitreist, wie viele es sein können und wie du sie vor dem Aufstellen loswirst.",
+  "kurz": "Im Weihnachtsbaum überwintern winzige Tiere, die in der Zimmerwärme aufwachen. Meist sind sie harmlos. Schüttle den Baum vor dem Aufstellen kräftig aus und lagere ihn ein paar Tage im Keller oder in der Garage.",
+  "sections": [
+   ("wer", "Wer krabbelt im Weihnachtsbaum?",
+    "Die Tiere überwintern im Baum. In der Zimmerwärme wachen sie auf, finden aber keine Nahrung und sterben meist bald. Bei etwa 20 Grad im Zimmer wachen sie laut Heidelberg24 aus der Winterstarre auf.",
+    "cols", [("Meist genannt", ["Rindenläuse", "Springschwänze", "Milben", "Motten", "Kleine Spinnen, gelegentlich"]),
+             ("Selten ein Thema", ["Zecken, die sich im Baum eingenistet haben", "Milben bei Menschen mit Allergie"])],
+    "Mit bloßem Auge sind die Tiere kaum zu erkennen. Schüttelst du einen Zweig über einem weißen Tuch aus, werden sie sichtbar."),
+   ("zahl", "Wie viele Tiere sind es? Die Zahl ist eine Schätzung", "",
+    "tips", [("Bis zu 25.000 in manchen Bäumen", "Der Insektenforscher Bjarte Jordal vom Universitätsmuseum Bergen nennt diese Zahl. Laut der Universität Bergen wurden in manchen Bäumen bis zu 25.000 Einzeltiere gefunden."),
+             ("Die Zahl schwankt stark", "Bäume, die im Wald geschlagen wurden, enthalten laut Jordal mehr Tiere als Bäume aus der Plantage."),
+             ("Belegt ist sie nur dünn", "Eine Studie oder Zählmethode nennen die Beiträge nicht. Heidelberg24 schreibt von „theoretisch“ bis zu 25.000 Tieren, der Berliner Kurier gibt die Zahl als Aussage des Forschers wieder. Lies sie als Größenordnung, nicht als gemessenen Durchschnitt.")], ""),
+   ("harmlos", "Sind die Tiere gefährlich?", "",
+    "tips", [("Meist harmlos", "Laut Jordal sind die Tiere keine Gefahr für Menschen oder Möbel."),
+             ("Allergie", "Menschen mit schwerer Allergie können auf eine sehr hohe Zahl Milben reagieren."),
+             ("Zecken", "Zecken im Baum sind selten. Jordal schätzt das Risiko als minimal ein, Heidelberg24 schreibt, Bisse beträfen eher Tiere, die unter dem Baum liegen.")], ""),
+   ("tun", "Was du vor dem Aufstellen tun kannst", "",
+    "tips", [("Baum kräftig ausschütteln", "Am besten im Freien, bevor du ihn ins Haus trägst. So fallen die Tiere, die schon wach sind, heraus."),
+             ("Ein paar Tage zwischenlagern", "Im Keller oder in der Garage verlassen viele Tiere den Baum, bevor er im Wohnzimmer steht. Dort bleibt er außerdem länger frisch."),
+             ("Einzelne Tiere absammeln", "Zeigt sich trotzdem ein Tier im Zimmer, sammelst du es einfach von Hand ab.")], ""),
+  ],
+  "faq": [("Wie viele Tiere sitzen in einem Weihnachtsbaum?", "Das ist eine Schätzung: In manchen Bäumen wurden bis zu 25.000 Einzeltiere gefunden. Die Zahl schwankt stark, und eine genaue Zählmethode nennen die Beiträge nicht."),
+          ("Sind Insekten im Weihnachtsbaum gefährlich?", "Meist nicht. Laut dem Insektenforscher Bjarte Jordal sind sie keine Gefahr für Menschen oder Möbel. Allergiker können auf sehr viele Milben reagieren, Zecken sind selten."),
+          ("Wie werde ich die Tiere im Weihnachtsbaum los?", "Schüttle den Baum vor dem Aufstellen kräftig aus und lagere ihn einige Tage im Keller oder in der Garage. Einzelne Tiere, die dennoch auftauchen, sammelst du von Hand ab."),
+          ("Warum krabbeln die Tiere erst im Zimmer?", "Sie überwintern im Baum. In der Zimmerwärme wachen sie auf, finden aber keine Nahrung und sterben meist bald.")],
+  "hinweis": "Wer Zecken am Körper findet oder auf Milben allergisch reagiert, fragt eine Arztpraxis.",
+  "species": [],
+  "more": [("merkmale/winzige-insekten/", "Winzige Insekten an Pflanzen", "Läuse und Co. erkennen: Blattläuse oder Weiße Fliege?"),
+           ("arten/gartenkreuzspinne/", "Gartenkreuzspinne", "Steckbrief einer Spinne, die du im Garten beobachten kannst."),
+           ("ratgeber/marienkaefer-in-der-wohnung-im-winter/", "Marienkäfer im Haus", "Was tun, wenn Marienkäfer im Winter in der Wohnung sitzen."),
+           ("ratgeber/insekten-ueberwintern/", "Insekten überwintern", "Wo Insekten im Garten den Winter verbringen."),
+           ("gartenjahr/dezember/", "Der Garten im Dezember", "Wer jetzt unterwegs ist und was zu tun ist."),
+           ("ratgeber/nuetzlinge/", "Nützlinge fördern", "Totholz, Laubhaufen und Nisthilfen für Helfer im Garten."),
+           ("", "Alle Tiere im Garten bestimmen", "Zur Startseite mit Suche, Fotos und Merkmalen.")],
+  "sources": [("Heidelberg24: Weihnachtsbaum aufstellen – vorher unbedingt kräftig schütteln", H24_BAUM),
+              ("Universität Bergen: What lives in my Christmas tree?", UIB_BAUM),
+              ("Berliner Kurier: Milben, Läuse, Zecken, Spinnen – jeder Weihnachtsbaum bringt 25.000 Tierchen ins Haus", BK_BAUM)],
  },
 }
