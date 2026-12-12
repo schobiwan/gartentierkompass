@@ -13,8 +13,10 @@ Sprache: Deutsch. Angaben zu Vorkommen sind grobe Richtwerte für Deutschland.
 - [Gartenjahr](https://gartentierkompass.de/gartenjahr/): welche Tiere in welchem Monat aktiv sind
 
 ## Im Garten
-- [Nützlinge fördern](https://gartentierkompass.de/ratgeber/nuetzlinge/)
-- [Schnecken ohne Gift loswerden](https://gartentierkompass.de/ratgeber/schnecken/)
+- [Schnecken im Garten ohne Gift loswerden](https://gartentierkompass.de/ratgeber/schnecken/)
+- [Nützlinge im Garten fördern](https://gartentierkompass.de/ratgeber/nuetzlinge/)
+- [Kohlweißling im Garten: Raupen ohne Gift abwehren](https://gartentierkompass.de/ratgeber/kohlweisslinge/)
+- [Gartenlaubkäfer bekämpfen: Falle, Nematoden und Rasenpflege](https://gartentierkompass.de/ratgeber/gartenlaubkaefer-bekaempfen/)
 - [Igel im Winter: wann helfen, wann nicht?](https://gartentierkompass.de/ratgeber/igel-im-winter/)
 - [Wo überwintern Insekten im Garten?](https://gartentierkompass.de/ratgeber/insekten-ueberwintern/)
 - [Marienkäfer im Haus im Winter: Was tun?](https://gartentierkompass.de/ratgeber/marienkaefer-in-der-wohnung-im-winter/)

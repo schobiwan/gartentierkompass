@@ -613,6 +613,7 @@ sp(key="rosenkaefer", name="Goldglänzender Rosenkäfer", latin="Cetonia aurata"
    prods=["komposter", "becherlupe", "buch"])
 
 sp(key="heupferd", name="Grünes Heupferd", latin="Tettigonia viridissima", grp="Nützlinge", pron="es", published="2026-11-19",
+   seo_title="Heupferd im Garten: das Grüne Heupferd erkennen",
    role="nuetzling", roleline="Großer Insektenjäger, der abends laut zirpt",
    act="tag|nacht", hab=["Obst & Gehölz", "Blüten", "Rasen & Boden"], size="2,8–4,2 cm", mid=3.5,
    present=[6,7,8,9,10], peak=[8], alias="Heuschrecke Heupferd Grashüpfer grün Zirpen Grille Laubheuschrecke",

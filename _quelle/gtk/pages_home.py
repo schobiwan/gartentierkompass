@@ -67,6 +67,8 @@ def page_home():
                f'<li><a href="merkmale/index.html"><b>Nach Aussehen bestimmen</b><span>Roter Käfer, grüne Raupe, weißer Schmetterling: {len(MERKMALE)} Merkmale führen zur Art.</span></a></li>'
                f'<li><a href="ratgeber/nuetzlinge/index.html"><b>Nützlinge fördern</b><span>Wildbienenhotel, Igelhaus, Totholz und Teich: so holst du Helfer in den Garten.</span></a></li>'
                f'<li><a href="ratgeber/schnecken/index.html"><b>Schnecken ohne Gift</b><span>Schneckenzaun, Absammeln, Nematoden und Laufenten im Vergleich.</span></a></li>'
+               f'<li><a href="ratgeber/kohlweisslinge/index.html"><b>Kohlweißling abwehren</b><span>Raupen am Kohl erkennen und mit Netz und Absammeln ohne Gift fernhalten.</span></a></li>'
+               f'<li><a href="ratgeber/gartenlaubkaefer-bekaempfen/index.html"><b>Gartenlaubkäfer bekämpfen</b><span>Engerlinge im Rasen: was eine Falle leistet und wann Nematoden wirken.</span></a></li>'
                f'<li><a href="ratgeber/igel-im-winter/index.html"><b>Igel im Winter</b><span>Wann ein Igel Hilfe braucht und wann du ihn besser in Ruhe lässt.</span></a></li>'
                f'<li><a href="ratgeber/insekten-ueberwintern/index.html"><b>Insekten im Winter</b><span>Wo Marienkäfer, Hummeln und Falter überwintern und was du im Garten lassen solltest.</span></a></li>'
                f'<li><a href="ratgeber/marienkaefer-in-der-wohnung-im-winter/index.html"><b>Marienkäfer im Haus</b><span>Warum die warme Wohnung kein Winterquartier ist und wie du den Käfern hilfst.</span></a></li>'

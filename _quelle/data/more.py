@@ -148,7 +148,7 @@ PAIR_SEO = {
  "blindschleiche-oder-ringelnatter": ("Blindschleiche oder Schlange? Glänzt und blinzelt sie?", "Glatt, glänzend, mit Augenlidern: Blindschleiche, eine Echse ohne Beine. Matt mit gelben Halbmonden am Kopf: die harmlose Ringelnatter."),
  "hornisse-oder-wespe": ("Hornisse oder Wespe? Größe, Kopf und Kuchentisch", "Groß und rotbraun am Kopf: Hornisse, friedlich und nicht am Kuchen. Klein, schwarz-gelb und an Süßem: Wespe. Alle Unterschiede im Vergleich."),
  "rosenkaefer-oder-maikaefer": ("Rosenkäfer-Larve oder Engerling? Kompost oder Rasen", "Kriecht die Larve auf dem Rücken und lebt im Kompost, ist es ein nützlicher Rosenkäfer. Ein Maikäfer-Engerling frisst Wurzeln im Rasen."),
- "holzbiene-oder-erdhummel": ("Schwarze Hummel? Holzbiene oder Erdhummel erkennen", "Ganz schwarz mit blau schimmernden Flügeln: Blauschwarze Holzbiene. Pelzig mit gelben Binden und weißem Ende: Dunkle Erdhummel."),
+ "holzbiene-oder-erdhummel": ("Holzbiene oder Erdhummel? So erkennst du den Unterschied", "Ganz schwarz mit blau schimmernden Flügeln: Blauschwarze Holzbiene. Pelzig mit gelben Binden und weißem Ende: Dunkle Erdhummel."),
 }
 
 # Ergänzungen einzelner Vergleichsseiten: Überschrift in Suchsprache (h1), „Das wird oft verwechselt“ (verw) und häufige Fragen (faq)
