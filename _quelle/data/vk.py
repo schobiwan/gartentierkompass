@@ -50,29 +50,66 @@ MERKMALE = [
 # Titel und Beschreibung der Merkmalseiten: die Antwort steht schon in der Suchtreffer-Zeile (Titel höchstens 60, Beschreibung 50 bis 160 Zeichen)
 MERKMAL_SEO = {
  "roter-kaefer": ("Roter Käfer: Marienkäfer, Feuerwanze oder Lilienhähnchen?", "Roter Käfer mit sieben Punkten: Siebenpunkt-Marienkäfer. Rot-schwarz in Gruppen an Linde oder Hauswand: Feuerwanze, kein Käfer. So erkennst du ihn."),
- "gelb-schwarz-gestreift": ("Gelb-schwarz gestreift: Wespe, Schwebfliege oder Hornisse?", "Steht es still in der Luft: Schwebfliege. Rund und pelzig: Hummel. Schlank und bräunlich: Honigbiene. Rotbrauner Kopf: Hornisse. Schmale Taille: Wespe."),
+ "gelb-schwarz-gestreift": ("Insekt schwarz mit gelben Streifen: Wespe, Biene, Fliege?", "Steht es still in der Luft: Schwebfliege. Rund und pelzig: Hummel. Schlank, bräunlich: Honigbiene. Rotbrauner Kopf: Hornisse. Schmale Taille: Wespe."),
  "schnecke-im-garten": ("Schnecke im Garten: Schädling oder Helfer? Arten erkennen", "Einfarbig orange bis braun: Spanische Wegschnecke, der Salatfresser. Getigert: Tigerschnegel, ein Helfer. Mit Haus: Weinberg- oder Bänderschnecke."),
  "weisser-schmetterling": ("Weißer Schmetterling: Kohlweißling, Zitronenfalter, Zünsler?", "Weiß mit großen schwarzen Flügelspitzen: Großer Kohlweißling. Grünlich weiß: Zitronenfalter. Weiß mit braunem Rand, nachts am Licht: Buchsbaumzünsler."),
  "bunter-schmetterling": ("Bunter Falter: Tagpfauenauge, Admiral oder Zitronenfalter?", "Vier Augen auf rotbraunem Grund: Tagpfauenauge. Schwarz mit roter Binde: Admiral. Leuchtend gelb: Zitronenfalter. Schwirrend wie ein Kolibri: Taubenschwänzchen."),
- "gruene-raupe": ("Grüne Raupe: Kohlweißling, Frostspanner oder Zünsler?", "Grüne Raupe im Buchs: Buchsbaumzünsler. Am Obstbaum im Frühjahr: Kleiner Frostspanner. Am Kohl: Kohlweißling, in Gruppen der Große. Mit Kurzvergleich."),
+ "gruene-raupe": ("Grüne Raupe im Garten: Welche Art ist das? Kohl, Buchs, Obst", "Grüne Raupe im Buchs: Buchsbaumzünsler. Am Obstbaum im Frühjahr: Frostspanner. Am Kohl: Kohlweißling. So erkennst du die Raupe und weißt, was zu tun ist."),
  "winzige-insekten": ("Winzige Insekten an Pflanzen: Blattläuse oder Weiße Fliege?", "Viele winzige Tiere an Triebspitzen oder Blattunterseiten sind meist Blattläuse oder Weiße Fliegen. Gute Nachricht: Ihre Fressfeinde sind oft schon da."),
- "gruen-glaenzender-kaefer": ("Grün glänzender Käfer: Goldlaufkäfer oder Rosenkäfer?", "Groß, goldgrün, am Boden unterwegs: Goldlaufkäfer. Auf einer Blüte: Rosenkäfer. Klein mit grünem Halsschild im Juni: Gartenlaubkäfer. Mit Kurzvergleich."),
+ "gruen-glaenzender-kaefer": ("Grün glänzender Käfer im Garten: Welche Art ist das?", "Groß und goldgrün am Boden: Goldlaufkäfer. Auf einer Blüte: Rosenkäfer. Klein mit grünem Halsschild im Juni: Gartenlaubkäfer. So erkennst du jeden."),
  "dunkles-krabbeltier": ("Dunkles Krabbeltier: Ohrwurm, Assel oder Rüsselkäfer?", "Zange am Hinterleib: Ohrwurm. Grau und gepanzert: Assel. Mit Rüssel: Dickmaulrüssler. Weißes Kreuz auf dem Rücken: Gartenkreuzspinne. So erkennst du sie."),
  "langes-tier-ohne-beine": ("Langes Tier ohne Beine: Blindschleiche oder Regenwurm?", "Glänzt und blinzelt es: Blindschleiche. Rötlich und geringelt: Regenwurm. Gelbe Flecken hinter dem Kopf: die harmlose Ringelnatter."),
  "tiere-am-teich": ("Tiere am Gartenteich: Kröte, Frosch, Molch oder Natter?", "Warzig und braun: Erdkröte. Glatt mit dunklem Fleck hinter dem Auge: Grasfrosch. Wellenkamm im Frühjahr: Teichmolch. Wer sitzt am Gartenteich?"),
  "kleine-saeugetiere": ("Säugetier im Garten: Igel, Marder, Maulwurf oder Fuchs?", "Nachts schnaufend: Igel. Hügel im Rasen: Maulwurf oder Schermaus. Poltert es nachts auf dem Dach: Steinmarder oder Siebenschläfer. Säugetiere erkennen."),
- "schwarze-hummel": ("Schwarze Hummel: Steinhummel, Erdhummel oder Holzbiene?", "Ganz schwarz mit blauen Flügeln: Holzbiene. Schwarz mit rotem Ende: Steinhummel. Gelbe Binden und weißes Ende: Erdhummel. Mit Kurzvergleich."),
+ "schwarze-hummel": ("Schwarze Hummel: Welche Art ist das? Holzbiene oder Hummel", "Ganz schwarz mit blauen Flügeln: Holzbiene. Schwarz mit rotem Ende: Steinhummel. Gelbe Binden, weißes Ende: Erdhummel. So erkennst du die Art."),
  "eidechse-im-garten": ("Eidechse im Garten: Zauneidechse oder Waldeidechse?", "Kräftig, großer Kopf, im Frühjahr grüne Seiten: Zauneidechse. Zierlich und braun: Waldeidechse. Ohne Beine: Blindschleiche."),
 }
 
-# Ausgebaute Merkmalseiten: Antwort oben (kurz), passende Vergleiche (Slugs aus PAIRS). Der Kurzvergleich entsteht aus den Artdaten.
+# Ausgebaute Merkmalseiten: Überschrift in Suchsprache (h1), Antwort oben (kurz), passende Vergleiche (Slugs aus PAIRS),
+# „Das wird oft verwechselt“ (verw: Name, Text, optional Seite) und häufige Fragen (faq). Der Kurzvergleich entsteht aus den Artdaten.
 MERKMAL_PLUS = {
- "gruene-raupe": {"kurz": "Sitzt die Raupe im Buchsbaum, ist es der Buchsbaumzünsler. Am Obstbaum im Frühjahr ist es der Kleine Frostspanner. Am Kohl frisst ein Kohlweißling: in Gruppen der Große, einzeln der Kleine.",
-                  "pairs": ["grosser-oder-kleiner-kohlweissling"]},
- "schwarze-hummel": {"kurz": "Ganz schwarz mit blau schimmernden Flügeln ist die Blauschwarze Holzbiene, keine Hummel. Schwarz mit rotem Hinterleibsende ist die Steinhummel, mit gelben Binden und weißem Ende die Dunkle Erdhummel.",
-                     "pairs": ["holzbiene-oder-erdhummel", "erdhummel-oder-honigbiene"]},
- "gruen-glaenzender-kaefer": {"kurz": "Groß, ganz goldgrün und am Boden unterwegs ist der Goldlaufkäfer. Sitzt der Käfer auf einer Blüte, ist es der Rosenkäfer. Klein, mit grünem Halsschild und braunen Flügeldecken, ist es im Juni der Gartenlaubkäfer.",
-                              "pairs": ["gartenlaubkaefer-oder-maikaefer", "rosenkaefer-oder-maikaefer"]},
+ "gruene-raupe": {
+  "h1": "Grüne Raupe im Garten – welche Art ist das?",
+  "kurz": "Sitzt die Raupe im Buchsbaum, ist es der Buchsbaumzünsler. Am Obstbaum im Frühjahr ist es der Kleine Frostspanner. Am Kohl frisst ein Kohlweißling: in Gruppen der Große, einzeln der Kleine.",
+  "pairs": ["grosser-oder-kleiner-kohlweissling"],
+  "verw": [("Schwalbenschwanz", "Grün mit schwarzen Querbändern und orangen Punkten, an Dill, Fenchel und Möhre. Sie wird zum geschützten Schwalbenschwanz und darf bleiben.", None),
+           ("Blattwespenlarven", "Grüne Larven mit schwarzen Punkten an Stachelbeere und Johannisbeere sind keine Raupen. Sie haben mehr Beinpaare am Hinterleib und gehören zur Stachelbeerblattwespe.", None)],
+  "faq": [("Welche grüne Raupe frisst meinen Kohl?", "Meist ein Kohlweißling. In Gruppen und gelbgrün mit schwarzen Punkten ist es der Große Kohlweißling, einzeln und samtgrün der Kleine Kohlweißling."),
+          ("Welche grüne Raupe sitzt im Buchsbaum?", "Das ist der Buchsbaumzünsler. Seine Raupe ist grün mit schwarzem Kopf und schwarzen Streifen und lebt in Gespinsten im Inneren des Strauchs. Bei wenig Befall hilft Absammeln."),
+          ("Ist eine grüne Raupe giftig?", "Die Raupen von Kohlweißling, Buchsbaumzünsler und Frostspanner sind für Menschen ungefährlich. Vorsicht gilt nur bei stark behaarten Raupen wie dem Eichenprozessionsspinner an Eichen: Die fasst du nicht an."),
+          ("Muss ich grüne Raupen bekämpfen?", "Nicht jede. Erst die Art bestimmen: Viele Raupen werden zu Schmetterlingen, die der Garten braucht. Am Kohl schützt ein Netz, am Buchs hilft regelmäßiges Absammeln, Gift ist nicht nötig.")]},
+ "schwarze-hummel": {
+  "h1": "Schwarze Hummel – welche Art ist das?",
+  "kurz": "Ganz schwarz mit blau schimmernden Flügeln ist die Blauschwarze Holzbiene, keine Hummel. Schwarz mit rotem Hinterleibsende ist die Steinhummel, mit gelben Binden und weißem Ende die Dunkle Erdhummel.",
+  "pairs": ["holzbiene-oder-erdhummel", "erdhummel-oder-honigbiene"],
+  "verw": [("Kuckuckshummeln", "Schwarze Hummeln mit dunkel getönten Flügeln und wenig Haaren. Sie haben keine Pollenkörbchen an den Hinterbeinen, weil sie in fremden Hummelnestern leben.", None),
+           ("Hummelähnliche Fliegen", "Pelzige Fliegen haben nur zwei Flügel, große Augen und sehr kurze Fühler. Hummeln haben vier Flügel und deutliche Fühler.", None),
+           ("Rote Mauerbiene", "Kleiner, rotbraun behaart und schon im Frühjahr unterwegs. Sie nistet in Hohlräumen, nicht im Boden.", "arten/rote-mauerbiene/")],
+  "faq": [("Ist eine schwarze Hummel gefährlich?", "Nein. Hummeln sind friedlich und stechen nur, wenn man sie einklemmt oder ihr Nest stört. Auch die Blauschwarze Holzbiene sticht nur in Not."),
+          ("Ist eine ganz schwarze Hummel eine Holzbiene?", "Wenn das Tier sehr groß ist, bis etwa 3 cm, und die Flügel blauviolett schimmern, ist es die Blauschwarze Holzbiene. Sie ist eine Wildbiene und keine Hummel und nagt ihre Nester in morsches Holz."),
+          ("Welche Hummel ist schwarz mit rotem Hinterteil?", "Das ist die Steinhummel. Der Hinterleib ist samtschwarz und endet rot bis orange. Die Männchen tragen zusätzlich einen gelben Kragen."),
+          ("Darf ich schwarze Hummeln fangen oder vertreiben?", "Nein. Alle Wildbienen, auch Hummeln und die Holzbiene, sind in Deutschland besonders geschützt. Am besten beobachtest du sie nur.")]},
+ "gruen-glaenzender-kaefer": {
+  "h1": "Grün glänzender Käfer – welche Art ist das?",
+  "kurz": "Groß, ganz goldgrün und am Boden unterwegs ist der Goldlaufkäfer. Sitzt der Käfer auf einer Blüte, ist es der Rosenkäfer. Klein, mit grünem Halsschild und braunen Flügeldecken, ist es im Juni der Gartenlaubkäfer.",
+  "pairs": ["gartenlaubkaefer-oder-maikaefer", "rosenkaefer-oder-maikaefer"],
+  "verw": [("Feldsandlaufkäfer", "Grün bis bräunlich mit hellen Punkten, sehr flink, an sonnigen Sandwegen. Er rennt und fliegt kurz auf, sitzt aber nicht auf Blüten.", None),
+           ("Rapsglanzkäfer", "Winzig, nur 2 bis 3 mm, metallisch grünlich blau. Er sitzt zu Dutzenden in Blüten und ist kein Verwandter des Rosenkäfers.", None),
+           ("Junikäfer", "Größer als der Gartenlaubkäfer, ganz braun und abends unterwegs. Seinen grünen Halsschild gibt es nicht.", "arten/gartenlaubkaefer/")],
+  "faq": [("Ist ein grün glänzender Käfer ein Schädling?", "Meist nicht. Der Goldlaufkäfer jagt Schnecken und Raupen, der Rosenkäfer ist harmlos. Nur beim Gartenlaubkäfer fressen die Engerlinge Rasenwurzeln."),
+          ("Welcher Käfer ist grün mit goldenem Schimmer?", "Der Goldlaufkäfer: 1,7 bis 2,7 cm lang, mit gerippten Flügeldecken und rotgelben Beinen. Er kann nicht fliegen, rennt aber sehr schnell."),
+          ("Darf ich einen Rosenkäfer töten?", "Nein. Rosenkäfer sind besonders geschützt, und ihre Larven machen im Kompost Humus. Sie sehen nur Maikäfer-Engerlingen ähnlich, fressen aber keine lebenden Wurzeln."),
+          ("Wann fliegt der Gartenlaubkäfer?", "Im Juni, an sonnigen Tagen um die Mittagszeit. Dann schwärmt er über Wiesen und Rasen und knabbert an Blättern von Rosen und Obstbäumen.")]},
+ "gelb-schwarz-gestreift": {
+  "h1": "Insekt schwarz mit gelben Streifen – welches ist das?",
+  "kurz": "Steht das Tier still in der Luft, ist es eine harmlose Schwebfliege. Rund und pelzig ist es eine Hummel, schlank und bräunlich eine Honigbiene. Eine schmale Wespentaille hat die Wespe, einen rotbraunen Kopf die Hornisse.",
+  "pairs": ["hainschwebfliege-oder-wespe", "hornisse-oder-wespe", "erdhummel-oder-honigbiene"],
+  "verw": [("Wespenspinne", "Kein Insekt, sondern eine Spinne mit acht Beinen. Ihr Hinterleib ist gelb-schwarz gestreift, sie sitzt in einem Radnetz mit Zickzackband. Sie ist harmlos.", None),
+           ("Feldwespe", "Schlanker als die Wespen am Kuchentisch, im Flug hängen die Beine herab. Ihr Nest hat offene Waben ohne Hülle.", None)],
+  "faq": [("Wie unterscheide ich Wespe, Biene und Schwebfliege?", "Die Schwebfliege hat nur zwei Flügel, keine Taille und steht still in der Luft. Die Wespe hat vier Flügel, eine schmale Taille und ist kaum behaart. Die Biene ist bräunlich und leicht behaart."),
+          ("Sind schwarz-gelbe Insekten gefährlich?", "Schwebfliegen haben keinen Stachel und sind völlig harmlos. Wespen, Bienen und Hornissen stechen nur, wenn sie sich bedroht fühlen. Ruhig bleiben und nicht schlagen oder pusten."),
+          ("Warum sieht eine Schwebfliege aus wie eine Wespe?", "Die Wespenfarben sind eine Tarnung. Vögel und andere Fressfeinde meiden Tiere mit Warnfarben und lassen die Fliege meist in Ruhe."),
+          ("Ist eine Hornisse gefährlicher als eine Wespe?", "Nein. Der Stich einer Hornisse ist nicht giftiger als ein Bienen- oder Wespenstich, und Hornissen sind friedlicher. Sie sind besonders geschützt.")]},
 }
 
 # ---------------------------------------------------------------- Ratgeber
@@ -177,6 +214,12 @@ RATGEBER = {
   ],
   "related": ["siebenpunkt-marienkaefer", "florfliege", "ohrwurm", "igel"],
  },
+}
+
+# Ratgeber -> Merkmalseiten („Tier noch unbekannt? Nach Aussehen bestimmen“)
+RATGEBER_BESTIMMEN = {
+ "nuetzlinge": ["schwarze-hummel", "gelb-schwarz-gestreift", "gruen-glaenzender-kaefer", "winzige-insekten"],
+ "schnecken": ["schnecke-im-garten"],
 }
 
 GESCHENKE = [

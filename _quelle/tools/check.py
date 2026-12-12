@@ -53,6 +53,31 @@ def plate():
     return out
 
 
+MIN_INBOUND = 5   # Merkmal- und Vergleichsseiten brauchen mehrere interne Links auf sich (Auffindbarkeit, Ranking)
+
+
+def inbound():
+    """Zählt je Merkmal- und Vergleichsseite, wie viele andere Seiten auf sie verlinken."""
+    pages = {os.path.relpath(f, OUT): open(f, encoding="utf-8").read() for f in glob.glob(os.path.join(OUT, "**", "*.html"), recursive=True)}
+    out = []
+    for rel in sorted(pages):
+        d = os.path.dirname(rel).replace(os.sep, "/")
+        if rel.count("/") != 2 or d.split("/")[0] not in ("merkmale", "unterscheiden"):
+            continue
+        n = 0
+        for other, h in pages.items():
+            if other == rel:
+                continue
+            base = os.path.dirname(other)
+            for u in re.findall(r'href="([^"#?]+)', h):
+                if not u.startswith(("http", "mailto")) and os.path.normpath(os.path.join(base, u)).rstrip("/").removesuffix("/index.html") == d:
+                    n += 1
+                    break
+        if n < MIN_INBOUND:
+            out.append(f"{rel}: nur {n} Seiten verlinken hierher (mindestens {MIN_INBOUND})")
+    return out
+
+
 def main():
     bad, titles, errors = set(), {}, []
     for f in glob.glob(os.path.join(OUT, "**", "*.html"), recursive=True):
@@ -70,7 +95,7 @@ def main():
         t = re.search(r"<title>(.*?)</title>", h)
         if t:
             titles.setdefault(t.group(1), []).append(rel)
-    errors += assets() + plate()
+    errors += assets() + plate() + inbound()
     for rel, u in sorted(bad):
         errors.append(f"{rel}: Link ins Leere -> {u}")
     errors += [f"Titel doppelt: {t} ({', '.join(v)})" for t, v in titles.items() if len(v) > 1]

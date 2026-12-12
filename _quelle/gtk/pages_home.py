@@ -5,7 +5,7 @@ from data.more import HOME_GEAR, PAIRS
 from data.species import GROUPS, HABS, S
 from data.vk import MERKMALE
 from data.winter import WINTER
-from gtk.components import GENERIC_GEAR, card, cred_pop, cred_short, gearband, product
+from gtk.components import GENERIC_GEAR, card, cred_pop, cred_short, gearband, merkmal_links, product
 from gtk.config import AUTHOR, ACT, BASE, MN, NOW, ORG_ID, PHOTOS, PLATE, POPRANK, SITE, SIZES, SP, SPOT
 from gtk.layout import ADNOTE, crumbs, footer, head, nav, SEARCH_ICO
 from gtk.util import e, fit_title, write
@@ -22,6 +22,8 @@ def filter_bar():
             f'<fieldset><legend>Größe</legend><div class="fchips">{chips("size", SIZES)}</div></fieldset>'
             f'<fieldset><legend>Außerdem</legend><div class="fchips"><button class="chip" type="button" data-g="flag" data-v="now" aria-pressed="false">Jetzt im <span data-now-name>{MN[NOW-1]}</span> aktiv</button></div></fieldset> '
             f'<div class="factions"><button class="btn ghost" id="f-reset" type="button">Alle Filter zurücksetzen</button><button class="btn" id="f-done" type="button">Ergebnisse anzeigen</button></div> </div> </div> <div class="wrap active" id="active" hidden></div> </div>')
+
+HAEUFIG_GESUCHT = ("schwarze-hummel", "gruene-raupe", "gruen-glaenzender-kaefer", "gelb-schwarz-gestreift")   # Merkmalseiten, nach denen oft gesucht wird
 
 def spot_attr(s):
     return f' data-spot="{SPOT.index(s["key"]) + 1}"' if s["key"] in SPOT else ""
@@ -74,6 +76,7 @@ def page_home():
                f'<li><a href="ausruestung/index.html"><b>Ausrüstung</b><span>Nützlinge, Schneckenzaun, Nisthilfen und Lupe für einen naturnahen Garten.</span></a></li>'
                f'<li><a href="https://vogelkompass.de/" rel="noopener"><b>Vögel im Garten?</b><span>Meise, Rotkehlchen und Co. findest du auf der Schwesterseite Vogelkompass.</span></a></li>'
                f'<li><a href="https://waldtierkompass.de/" rel="noopener"><b>Reh, Dachs oder Wildschwein?</b><span>Größere Wildtiere und ihre Spuren findest du auf der Schwesterseite Waldtierkompass.</span></a></li>')
+    haeufig = merkmal_links(R, HAEUFIG_GESUCHT).replace("</ul>", '<li><a href="unterscheiden/taubenschwaenzchen-oder-kolibri/index.html">Kolibri im Garten?</a></li></ul>')
     body = (head(R, f"{SITE} – Tiere im Garten bestimmen", desc, "", ld=ld) + nav(R, "bestimmen") +
             '<main id="main" tabindex="-1"> <header class="hero6"> <div class="wrap hero6-in"> <div class="h6-text"> '
             f'<p class="h6-kicker">{len(S)} Tiere aus deutschen Gärten, mit Foto und Größe</p> '
@@ -91,6 +94,7 @@ def page_home():
             '<section class="sub" aria-labelledby="arten-h"> <div class="wrap"> <h2 class="sr-only" id="arten-h">Arten</h2> <p class="actlegend" aria-hidden="true"><span><svg aria-hidden="true"><use href="#i-sun"></use></svg> tagaktiv</span><span><svg aria-hidden="true"><use href="#i-dusk"></use></svg> dämmerungsaktiv</span><span><svg aria-hidden="true"><use href="#i-moon"></use></svg> nachtaktiv</span></p> '
             f'<ul class="grid" id="grid"> {grid} </ul> <div class="empty" id="empty" hidden><p id="empty-msg">Kein Tier passt zu deiner Suche oder Auswahl.</p><p id="empty-suggest" hidden></p><div class="empty-groups" aria-label="Stattdessen eine Gruppe ansehen">{empty_groups}</div><button class="btn ghost" type="button" id="empty-reset">Suche und Filter zurücksetzen</button></div> </div> </section>\n'
             f'<section class="gearband" aria-labelledby="h-gear"><div class="wrap"><div class="head-row"><h2 id="h-gear">Gut ausgerüstet für den Naturgarten</h2><a class="gearmore" href="ausruestung/index.html">Alle Ausrüstungstipps ansehen</a></div><ul class="products">{"".join(product(R, p) for p in HOME_GEAR)}</ul>{ADNOTE}</div></section>\n'
+            f'<section class="block" aria-labelledby="h-haeufig"> <div class="wrap"> <h2 id="h-haeufig">Häufig gesucht</h2> {haeufig} </div> </section>\n'
             f'<section class="block"> <div class="wrap"> <h2>Weiter entdecken</h2> <ul class="explore"> {explore} </ul> </div> </section> </main> ' + footer(R, "home.js"))
     write("index.html", body)
 

@@ -424,7 +424,8 @@ a.btn {
 }
 
 .pills a:hover {
-  border-color: var(--forest);
+  border-color: var(--rust);
+  color: var(--rust);
 }
 
 .prose {
@@ -1042,7 +1043,7 @@ footer p {
   color: var(--rust);
 }
 
-.morelinks a:after {
+.morelinks a[href^="http"]:after {
   content: "↗";
   color: var(--muted);
   font-size: .8em;

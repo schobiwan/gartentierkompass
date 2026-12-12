@@ -1,8 +1,9 @@
 """Wiederverwendbare Bausteine: Bilder, Karten, Produkte, Monatsleiste."""
 
+from data.alts import ALT
 from data.more import ICONS, PRODUCTS
 from data.species import GROUP_FORMS, ROLE
-from data.vk import RATGEBER
+from data.vk import MERKMALE, RATGEBER
 from gtk.config import ACT, LATIN, MA, MN, NAMES, PHOTOS, POPRANK, PPHOTOS
 from gtk.layout import ADNOTE, ARROW
 from gtk.util import amazon, e, join_de
@@ -53,7 +54,7 @@ def card(R, s, i, eager=False):
 def mcard(R, href, imgkey, name, why, meta="", count=""):
     """Karte für Merkmal- und Auswahlseiten: Foto, Titel, Begründung, optional Anzahl-Schild und Zusatzzeile."""
     badge = f'<span class="mcount">{e(count)}</span>' if count else ""
-    return (f'<li class="mcard"><a href="{href}"> {img(R, imgkey, "(max-width: 600px) 92vw, 300px")} <span class="mname">{e(name)}{badge}</span><span class="mwhy">{e(why)}</span>'
+    return (f'<li class="mcard"><a href="{href}"> {img(R, imgkey, "(max-width: 600px) 92vw, 300px", alt=ALT.get(imgkey, ""))} <span class="mname">{e(name)}{badge}</span><span class="mwhy">{e(why)}</span>'
             + (f'<span class="mmeta">{e(meta)}</span>' if meta else "") + f' </a>{cred_pop(cred_long(imgkey, cropped=False))}</li>')
 
 GUIDE_FOR = {}
@@ -124,12 +125,29 @@ def month_range(s):
 
 def pair_fig(R, key, sizes, eager, big=False):
     lat = f' <i lang="la">{e(LATIN[key])}</i>' if big else ""
-    return (f'<figure>{img(R, key, sizes, eager=eager, alt=NAMES[key] if (big and key in PHOTOS) else "")}<figcaption>{e(NAMES[key])}{lat}<small>{cred_long(key, cropped=big)}</small></figcaption></figure>')
+    return (f'<figure>{img(R, key, sizes, eager=eager, alt=ALT.get(key, NAMES[key] if (big and key in PHOTOS) else ""))}<figcaption>{e(NAMES[key])}{lat}<small>{cred_long(key, cropped=big)}</small></figcaption></figure>')
 
 def pair_card(R, p, h="h2"):
     slug, a, b, intro, short, rows, merk = p
     return (f'<li class="pair"> <div class="ph"> {pair_fig(R, a, "(max-width: 600px) 46vw, 240px", False)}{pair_fig(R, b, "(max-width: 600px) 46vw, 240px", False)} </div> <div class="pb"> '
             f'<{h}><a class="pair-link" href="{R}unterscheiden/{slug}/index.html">{e(NAMES[a])} oder {e(NAMES[b])}?</a></{h}> <p>{e(short)}</p> <span class="to" aria-hidden="true">Alle Unterschiede</span> </div> </li>')
+
+def faq_block(qa):
+    """Häufige Fragen: aufklappbare Antworten (wie im Ratgeber), Fragen als h3."""
+    return '<div class="faq">' + "".join(f'<details class="fold faqi" open data-fold><summary><h3>{e(q)}</h3></summary><p>{e(a)}</p></details>' for q, a in qa) + '</div>'
+
+def faq_page_ld(qa):
+    return {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in qa]}
+
+def verw_block(R, items):
+    """„Das wird oft verwechselt“: Name, Kurztext und, wenn es eine Seite dazu gibt, ein Link auf die Art."""
+    lis = "".join(f'<li><b>{e(name)}:</b> {e(text)}' + (f' <a href="{R}{href}index.html">{e(NAMES[href.split("/")[1]] if href.startswith("arten/") else name)} im Porträt</a>' if href else "") + '</li>' for name, text, href in items)
+    return f'<ul class="marks">{lis}</ul>'
+
+def merkmal_links(R, slugs):
+    """Kapselzeile mit Links auf Merkmalseiten (Kurztitel)."""
+    short = {m[0]: m[2] for m in MERKMALE}
+    return '<ul class="morelinks">' + "".join(f'<li><a href="{R}merkmale/{sl}/index.html">{e(short[sl])}</a></li>' for sl in slugs) + '</ul>'
 
 def rlist(items, cls):
     return f'<ul class="rlist {cls}">' + "".join(f"<li>{e(x)}</li>" for x in items) + "</ul>"

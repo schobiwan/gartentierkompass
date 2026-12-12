@@ -142,13 +142,25 @@ PAIR_SEO = {
  "erdkroete-oder-grasfrosch": ("Kröte oder Frosch? Haut, Sprung und Laich im Vergleich", "Warzig und langsam: Erdkröte. Glatt und sprungstark: Grasfrosch. Auch am Laich erkennst du beide: Schnüre bei der Kröte, Ballen beim Frosch."),
  "zauneidechse-oder-waldeidechse": ("Zauneidechse oder Waldeidechse? So erkennst du sie", "Kräftig mit großem Kopf: Zauneidechse, das Männchen im Frühjahr mit grünen Seiten. Zierlich und braun: Waldeidechse, sie bringt lebende Junge zur Welt."),
  "erdhummel-oder-honigbiene": ("Hummel oder Biene? So erkennst du den Unterschied", "Rund, pelzig und laut brummend ist die Hummel. Die Honigbiene ist schlank, bräunlich und kaum behaart. Größe, Farbe und Nest im Vergleich."),
- "taubenschwaenzchen-oder-kolibri": ("Kolibri im Garten? Es war ein Taubenschwänzchen", "In Deutschland leben keine wilden Kolibris. Was vor Phlox oder Lavendel schwirrt, ist ein Schmetterling: das Taubenschwänzchen. Mit Vergleich."),
+ "taubenschwaenzchen-oder-kolibri": ("Kolibri-Insekt im Garten? Das Taubenschwänzchen erkennen", "Kolibri im Garten? In Deutschland leben keine wilden Kolibris. Was vor Phlox oder Lavendel schwirrt, ist das Taubenschwänzchen, ein Falter. Mit Vergleich."),
  "gartenlaubkaefer-oder-maikaefer": ("Maikäfer oder Gartenlaubkäfer? Größe und Flugzeit", "Der Maikäfer ist groß und fliegt im Mai abends, der Gartenlaubkäfer ist klein und schwärmt im Juni mittags. Halsschild und Fühler im Vergleich."),
  "grosser-oder-kleiner-kohlweissling": ("Großer oder Kleiner Kohlweißling? Flügelspitzen, Raupen", "Große schwarze Flügelspitzen und Raupen in Gruppen: Großer Kohlweißling. Kleiner grauer Fleck, einzelne Eier: Kleiner Kohlweißling."),
  "blindschleiche-oder-ringelnatter": ("Blindschleiche oder Schlange? Glänzt und blinzelt sie?", "Glatt, glänzend, mit Augenlidern: Blindschleiche, eine Echse ohne Beine. Matt mit gelben Halbmonden am Kopf: die harmlose Ringelnatter."),
  "hornisse-oder-wespe": ("Hornisse oder Wespe? Größe, Kopf und Kuchentisch", "Groß und rotbraun am Kopf: Hornisse, friedlich und nicht am Kuchen. Klein, schwarz-gelb und an Süßem: Wespe. Alle Unterschiede im Vergleich."),
  "rosenkaefer-oder-maikaefer": ("Rosenkäfer-Larve oder Engerling? Kompost oder Rasen", "Kriecht die Larve auf dem Rücken und lebt im Kompost, ist es ein nützlicher Rosenkäfer. Ein Maikäfer-Engerling frisst Wurzeln im Rasen."),
  "holzbiene-oder-erdhummel": ("Schwarze Hummel? Holzbiene oder Erdhummel erkennen", "Ganz schwarz mit blau schimmernden Flügeln: Blauschwarze Holzbiene. Pelzig mit gelben Binden und weißem Ende: Dunkle Erdhummel."),
+}
+
+# Ergänzungen einzelner Vergleichsseiten: Überschrift in Suchsprache (h1), „Das wird oft verwechselt“ (verw) und häufige Fragen (faq)
+PAIR_PLUS = {
+ "taubenschwaenzchen-oder-kolibri": {
+  "h1": "Kolibri im Garten? Es ist ein Taubenschwänzchen",
+  "verw": [("Hummelschwärmer", "Auch ein Schwärmer, der vor Blüten schwirrt. Seine Flügel sind zum Teil durchsichtig, der Körper wirkt pelzig wie bei einer Hummel. Er fliegt im Mai und Juni.", None),
+           ("Wollschweber", "Eine pelzige Fliege mit sehr langem, starrem Rüssel. Sie schwirrt im Frühjahr vor Blüten, hat aber nur zwei Flügel.", None)],
+  "faq": [("Gibt es Kolibris in Deutschland?", "Nein. Kolibris leben nur in Amerika. Was in Europa wie ein kleiner Kolibri vor einer Blüte schwirrt, ist ein Insekt."),
+          ("Wie heißt das Insekt, das aussieht wie ein Kolibri?", "Es ist das Taubenschwänzchen, manchmal Kolibrischwärmer genannt. Der Falter gehört zu den Schwärmern, fliegt aber im Gegensatz zu den meisten Nachtfaltern am Tag."),
+          ("Wann sieht man ein Taubenschwänzchen?", "Von Mai bis Oktober, am häufigsten im Juli und August, an warmen und sonnigen Tagen. Die meisten Tiere fliegen jedes Jahr aus Südeuropa ein."),
+          ("Wie kann ich dem Taubenschwänzchen helfen?", "Pflanze duftende Blüten mit tiefen Röhren, etwa Phlox, Lavendel oder Seifenkraut, und lass eine Ecke mit Labkraut stehen. Dort leben die Raupen.")]},
 }
 
 # ---------------------------------------------------------------- Schadbilder

@@ -2,9 +2,9 @@
 
 from data.more import GEAR_SECTIONS, MONTH_EVENTS, MONTH_PRODS, PRODUCTS
 from data.species import GROUPS, ROLE, S
-from data.vk import GESCHENKE, GESCHENKE_OHNE, RATGEBER
+from data.vk import GESCHENKE, GESCHENKE_OHNE, MERKMALE, RATGEBER, RATGEBER_BESTIMMEN
 from data.winter import WINTER
-from gtk.components import card, cred_long, gearband, img, mcard, product, rlist
+from gtk.components import card, cred_long, faq_block, faq_page_ld, gearband, img, mcard, merkmal_links, product, rlist
 from gtk.config import AUTHOR, BASE, IS_KEYS, IS_TIPS, MA, MN, MS, ORG_ID, SITE, SP, STAND_DE, STAND_ISO
 from gtk.layout import ADBANNER, ADNOTE, crumbs, footer, head, nav, NEWWIN
 from gtk.util import e, fit_desc, fit_title, write
@@ -42,13 +42,15 @@ def page_year():
         pv, nx = (m - 2) % 12 + 1, m % 12 + 1
         sec_pk = (f'<section class="block" aria-labelledby="h-pk"><div class="wrap"><h2 id="h-pk">Jetzt besonders gut zu beobachten</h2><ul class="grid">{"".join(card(R, s, i, eager=i < 4) for i, s in enumerate(pk))}</ul></div></section>' if pk else "")
         sec_pr = (f'<section class="block" aria-labelledby="h-pr"><div class="wrap"><h2 id="h-pr">Außerdem unterwegs</h2><ul class="grid">{"".join(card(R, s, i) for i, s in enumerate(pr))}</ul></div></section>' if pr else "")
+        mk = [x[0] for x in MERKMALE if any(m in SP[k]["peak"] for k, _ in x[4])]
+        sec_b = (f'<section class="block" aria-labelledby="h-best"><div class="wrap"><h2 id="h-best">Im {MN[m-1]} bestimmen</h2><p class="intro">Diese Tiere haben jetzt Hauptzeit. Nach Aussehen findest du sie hier:</p>{merkmal_links(R, mk)}</div></section>' if mk else "")
         sec_w = (f'<section class="block" aria-labelledby="h-win"><div class="wrap"><h2 id="h-win">Der Winter im Garten</h2><ul class="explore">'
                  + "".join(f'<li><a href="{R}ratgeber/{w}/index.html"><b>{e(d["nav"])}</b><span>{e(d["navsub"])}</span></a></li>' for w, d in WINTER.items()) + '</ul></div></section>') if m in (10, 11, 12, 1, 2, 3) else ""
         body = (head(R, fit_title(f"Gartentiere im {MN[m-1]}: wer ist jetzt aktiv?", f"Der Garten im {MN[m-1]}"), fit_desc(f"Was im {MN[m-1]} im Garten los ist: {MONTH_EVENTS[m][0]} {len(pk)} Arten haben jetzt Hauptzeit. {MONTH_EVENTS[m][1]}"), f"gartenjahr/{MS[m-1]}/") + nav(R, "jahr") +
                 '<main id="main" tabindex="-1"> ' + crumbs(R, [("Gartenjahr", "gartenjahr/"), (MN[m-1], f"gartenjahr/{MS[m-1]}/")]) +
                 f'<section class="block page"> <div class="wrap"> <h1>Der Garten im {MN[m-1]}</h1> <p class="intro">{len(pk) + len(pr)} der {len(S)} Arten sind im {MN[m-1]} aktiv, {len(pk)} davon in ihrer Hauptzeit.</p> '
                 f'<ul class="evlist">{"".join(f"<li>{e(x)}</li>" for x in MONTH_EVENTS[m])}</ul> <p class="actions"><a class="btn ghost" href="{R}gartenjahr/{MS[pv-1]}/index.html">← {MN[pv-1]}</a> <a class="btn ghost" href="{R}gartenjahr/{MS[nx-1]}/index.html">{MN[nx-1]} →</a></p> </div> </section>\n'
-                f'{sec_pk}{sec_pr}{sec_w}<section class="gearband" aria-labelledby="h-gear"><div class="wrap"><div class="head-row"><h2 id="h-gear">Passend zum {MN[m-1]}</h2></div><ul class="products">{"".join(product(R, p) for p in MONTH_PRODS[m])}</ul>{ADNOTE}</div></section> </main> ' + footer(R))
+                f'{sec_pk}{sec_pr}{sec_b}{sec_w}<section class="gearband" aria-labelledby="h-gear"><div class="wrap"><div class="head-row"><h2 id="h-gear">Passend zum {MN[m-1]}</h2></div><ul class="products">{"".join(product(R, p) for p in MONTH_PRODS[m])}</ul>{ADNOTE}</div></section> </main> ' + footer(R))
         write(f"gartenjahr/{MS[m-1]}/index.html", body)
 
 def page_gear():
@@ -74,18 +76,19 @@ def page_ratgeber():
             secs.append(f'<section class="block rtype" id="{sid}" aria-labelledby="h-{sid}"> <div class="wrap"> <h2 id="h-{sid}">{e(t)}</h2> <p class="rverdict"><b>{e(verdict)}</b></p> '
                         f'<div class="rcols"> <div><h3>Vorteile</h3>{rlist(plus, "plus")}</div> <div><h3>Nachteile</h3>{rlist(minus, "minus")}</div> </div> {sp} {pr} </div> </section>')
         tips = "".join(f"<li><b>{e(a)}</b><span>{e(x)}</span></li>" for a, x in d["tips"])
-        faq = "".join(f'<details class="fold faqi" open data-fold><summary><h3>{e(q)}</h3></summary><p>{e(a)}</p></details>' for q, a in d["faq"])
+        faq = faq_block(d["faq"])
+        best = (f'<section class="block" aria-labelledby="h-best"> <div class="wrap"> <h2 id="h-best">Tier noch unbekannt?</h2> <p class="intro">Nach Aussehen bestimmen:</p> {merkmal_links("../../", RATGEBER_BESTIMMEN[slug])} </div> </section> ') if slug in RATGEBER_BESTIMMEN else ""
         rel = "".join(card(R, SP[k], i) for i, k in enumerate(d["related"]))
         ld = [{"@context": "https://schema.org", "@type": "Article", "headline": d["title"], "inLanguage": "de-DE", "author": AUTHOR, "publisher": {"@id": ORG_ID}, "datePublished": "2026-11-08", "dateModified": STAND_ISO},
-              {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in d["faq"]]}]
+              faq_page_ld(d["faq"])]
         body = (head(R, f'{d["title"]} · {SITE}', d["desc"], f"ratgeber/{slug}/", "article", ld=ld) + nav(R, "garten") +
                 '<main id="main" tabindex="-1"> ' + crumbs(R, [("Im Garten", "ratgeber/nuetzlinge/") if slug != "nuetzlinge" else ("Ratgeber", "ratgeber/nuetzlinge/"), (d["nav"], f"ratgeber/{slug}/")] if slug != "nuetzlinge" else [(d["nav"], f"ratgeber/{slug}/")]) +
                 f'<section class="block page"> <div class="wrap"> <h1>{e(d["title"])}</h1> <p class="intro">{e(d["intro"])}</p> {ADBANNER} <p>{d["short"]}</p> <nav class="toc" aria-label="Auf dieser Seite">{toc}</nav> </div> </section> '
                 f'<section class="block" id="vergleich" aria-labelledby="h-vgl"> <div class="wrap"> <h2 id="h-vgl">Im Vergleich</h2> <div class="cmp-wrap" tabindex="0" role="region" aria-label="Vergleichstabelle, seitlich scrollbar"><table class="cmp"> <thead><tr><th scope="col">{e(d.get("table_first", "Methode"))}</th>{th}</tr></thead> <tbody>{trs}</tbody> </table></div> {price_note} </div> </section> '
                 + "".join(secs) +
                 f'<section class="block" id="tipps" aria-labelledby="h-tipps"> <div class="wrap"> <h2 id="h-tipps">{e(d["tips_title"])}</h2> <ul class="tips">{tips}</ul> </div> </section> '
-                f'<section class="block" id="fragen" aria-labelledby="h-faq"> <div class="wrap"> <h2 id="h-faq">Häufige Fragen</h2> <div class="faq">{faq}</div> <p class="stand">Von <a href="{R}ueber/index.html" rel="author">Nico Schober</a> · Stand: {STAND_DE}</p> </div> </section> '
-                f'<section class="block related" aria-labelledby="h-rel"> <div class="wrap"> <h2 id="h-rel">Passende Arten</h2> <ul class="grid">{rel}</ul> </div> </section> </main> ' + footer(R))
+                f'<section class="block" id="fragen" aria-labelledby="h-faq"> <div class="wrap"> <h2 id="h-faq">Häufige Fragen</h2> {faq} <p class="stand">Von <a href="{R}ueber/index.html" rel="author">Nico Schober</a> · Stand: {STAND_DE}</p> </div> </section> '
+                f'<section class="block related" aria-labelledby="h-rel"> <div class="wrap"> <h2 id="h-rel">Passende Arten</h2> <ul class="grid">{rel}</ul> </div> </section> {best}</main> ' + footer(R))
         write(f"ratgeber/{slug}/index.html", body)
 
 def page_gifts():
@@ -123,5 +126,7 @@ def page_insektensommer():
             f'<section class="block" aria-labelledby="h-mehr"> <div class="wrap"> <h2 id="h-mehr">Mehr Insekten im Garten</h2> <ul class="explore"> '
             f'<li><a href="{R}ratgeber/nuetzlinge/index.html"><b>Nützlinge fördern</b><span>Wildbienenhotel, Totholz und heimische Blumen holen Insekten in den Garten.</span></a></li>'
             f'<li><a href="{R}merkmale/gelb-schwarz-gestreift/index.html"><b>Gelb-schwarz gestreift?</b><span>Hummel, Biene, Schwebfliege oder Wespe sicher unterscheiden.</span></a></li>'
-            f'<li><a href="{R}unterscheiden/hainschwebfliege-oder-wespe/index.html"><b>Schwebfliege oder Wespe?</b><span>Die wichtigsten Unterschiede auf einen Blick.</span></a></li> </ul> </div> </section> </main> ' + footer(R))
+            f'<li><a href="{R}unterscheiden/hainschwebfliege-oder-wespe/index.html"><b>Schwebfliege oder Wespe?</b><span>Die wichtigsten Unterschiede auf einen Blick.</span></a></li>'
+            f'<li><a href="{R}merkmale/schwarze-hummel/index.html"><b>Schwarze Hummel?</b><span>Holzbiene, Steinhummel oder Erdhummel: welche Art du zählst.</span></a></li>'
+            f'<li><a href="{R}unterscheiden/taubenschwaenzchen-oder-kolibri/index.html"><b>Kolibri im Garten?</b><span>Das Taubenschwänzchen schwirrt wie ein Kolibri vor den Blüten.</span></a></li> </ul> </div> </section> </main> ' + footer(R))
     write("insektensommer/index.html", body)
