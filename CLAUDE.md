@@ -5,6 +5,7 @@ Website gartentierkompass.de (statisch). Der Python-Generator liegt in `_quelle/
 ## Gemeinsame Regeln aller Kompassseiten
 Gilt gleich für Vogel-, Waldtier-, Meeres- und Gartentierkompass. Dieser Abschnitt ist in allen vier Repositories identisch; Änderungen in alle vier übernehmen.
 
+- **Vor großen Aufträgen Bescheid sagen:** Dauert ein Prompt voraussichtlich lange (mehr als etwa 15 Minuten), zuerst Nico sagen, wie lange ungefähr, ihn in Schritte teilen (je Seite oder je Thema, jeder einzeln online) und fragen, mit welchem er anfangen will. Erst dann loslegen.
 - Betreiber: Nico Schober. Antworten auf Deutsch, Anrede „Nico“.
 - Kein Entwurf: Änderungen direkt umsetzen, testen und auf `main` pushen. Erst dann „live“ melden, wenn die Änderung wirklich online ist (z. B. `/version.txt` oder die geänderte Seite abrufen), nicht schon nach dem Push.
 - Bei jeder Änderung Barrierefreiheit (WCAG AA, axe hell und dunkel) und PageSpeed prüfen – das muss immer sein. **PageSpeed darf sich nie verschlechtern.**
