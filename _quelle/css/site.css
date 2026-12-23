@@ -5446,3 +5446,72 @@ footer a:focus-visible { outline-color: #f3c945; }
 /* Vergleichskarten komplett klickbar: Klicks auf die Bildunterschrift gehen durch zum Kartenlink, die Credit-Links darin bleiben eigene Links */
 .pair figcaption{pointer-events:none}
 .pair figcaption a{pointer-events:auto;position:relative;z-index:2}
+
+/* Am Computer sind die Abschnitte immer offen: Die Überschrift ist dann kein Bedienelement. Ohne tabindex (Chrome meldet ihn an summary als Problem) nimmt visibility sie aus dem Tab-Lauf, ihr Inhalt bleibt sichtbar und vorlesbar. */
+@media not all and (max-width: 760px) {
+  .fold > summary { visibility: hidden; }
+  .fold > summary > * { visibility: visible; }
+}
+
+/* Klickflächen mindestens 40 px. Kleine Links und Knöpfe bekommen eine unsichtbare Fläche bis 40 px (das Aussehen bleibt);
+   untereinander stehende Listen brauchen dafür echte Höhe. */
+:where(
+.brand,
+.flogo,
+.crumbs a,
+.gearmore,
+.gearall a,
+.now-nav a,
+.smore a,
+.pguide a,
+a.pguide,
+.related > p a,
+a.cred,
+.cred a,
+.pcred a,
+.cred-inline a,
+.chip,
+.hchip,
+.cbtn,
+.linkbtn,
+.pcr > summary,
+.srow a.n,
+.weblist a,
+.cmp a,
+.cal a,
+#active button,
+.clear
+) { position: relative; }
+.brand::before,
+.flogo::before,
+.crumbs a::before,
+.gearmore::before,
+.gearall a::before,
+.now-nav a::before,
+.smore a::before,
+.pguide a::before,
+a.pguide::before,
+.related > p a::before,
+a.cred::before,
+.cred a::before,
+.pcred a::before,
+.cred-inline a::before,
+.chip::before,
+.hchip::before,
+.cbtn::before,
+.linkbtn::before,
+.pcr > summary::before,
+.srow a.n::before,
+.weblist a::before,
+.cmp a::before,
+.cal a::before,
+#active button::before,
+.clear::before { content: ""; position: absolute; inset: min(0px, calc(50% - 1.25rem)); }
+footer .fcols li a, footer .flegal a { padding-block: .7rem; }
+:where(
+.plate-head a,
+.fold p > a
+) { position: relative; }
+.plate-head a::before,
+.fold p > a::before { content: ""; position: absolute; inset: min(0px, calc(50% - 1.25rem)); }
+.plate ol a { min-height: 40px; }
