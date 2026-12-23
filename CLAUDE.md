@@ -8,6 +8,7 @@ Gilt gleich für Vogel-, Waldtier-, Meeres- und Gartentierkompass. Dieser Abschn
 - Betreiber: Nico Schober. Antworten auf Deutsch, Anrede „Nico“.
 - Kein Entwurf: Änderungen direkt umsetzen, testen und auf `main` pushen. Erst dann „live“ melden, wenn die Änderung wirklich online ist (z. B. `/version.txt` oder die geänderte Seite abrufen), nicht schon nach dem Push.
 - Bei jeder Änderung Barrierefreiheit (WCAG AA, axe hell und dunkel) und PageSpeed prüfen – das muss immer sein. **PageSpeed darf sich nie verschlechtern.**
+- Barrierefreiheit (a11y) und UX sind bei jeder Änderung ganz wichtig. **In den DevTools dürfen keine Probleme zu finden sein:** keine Fehler oder Warnungen in der Konsole, keine Einträge unter „Probleme“ (Issues), keine fehlgeschlagenen Anfragen im Netzwerk, keine Beanstandungen von Lighthouse bei Barrierefreiheit und Best Practices. Deckt ein Test davon etwas nicht ab, im Browser von Hand prüfen und sagen, was nicht geprüft wurde.
 - Design nur auf ausdrücklichen Wunsch ändern. Keine neuen Einblende-Animationen beim Laden (PageSpeed wertet ausgeblendeten Inhalt als nicht sichtbar); Vogel- und Meereskompass haben keine, Wald- und Gartentierkompass blenden ihre Tierkarten noch ein.
 - Nie Dateien von Nico löschen. Dateien für Nico gehen in Google Drive.
 - Tonalität: Tiere beobachten und ihnen helfen, nie „anlocken“.
