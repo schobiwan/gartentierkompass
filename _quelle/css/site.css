@@ -1000,6 +1000,12 @@ footer p {
   display: flex;
 }
 
+/* „Alle … anzeigen“ unter gekürzten Listen */
+.gridmore { display: flex; justify-content: center; margin: 24px 0 0; }
+.gridmore .btn { min-height: 44px; }
+@media (width <= 760px) { .explore.cut > li:not([data-top]) { display: none; } }
+@media (width > 760px) { #exploremore { display: none; } }
+
 .explore a:hover {
   transform: translateY(-3px);
 }
