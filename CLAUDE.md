@@ -16,6 +16,8 @@ Gilt gleich für Vogel-, Waldtier-, Meeres- und Gartentierkompass. Dieser Abschn
 - Veröffentlicht wird nur `dist/` (`statichost.yml`: `public: dist`), Quellcode bleibt privat.
 - Strukturdaten: Nico Schober überall mit derselben Kennung `https://nicoschober.com/#person`. Über-Seite nach dem Muster „Über den …: Macher, Quellen, Finanzierung“.
 - Monatlicher Neubau am 1. jedes Monats per GitHub Actions (`.github/workflows/monatlich.yml`).
+- Werbelinks und Bilder immer prüfen: richtiges Produkt, lieferbar, echtes Cover zur verlinkten Auflage. Nicht Prüfbares Nico nennen.
+- Spartipp für Nico: zu jedem Prompt und am Ende jeder Aufgabe sagen, welches Modell reicht und wie er ohne Qualitätsverlust spart.
 
 ### Tests (gleicher Umfang auf allen vier Seiten)
 - `npm test`: Seitentest mit echtem Browser über alle Seiten, hell und dunkel: Statuscode, Titel höchstens 70 Zeichen und keiner doppelt, Beschreibung 50–160 Zeichen, genau eine h1, Bilder, JSON-LD, interne Links, Skriptfehler, axe; außerdem kein seitliches Scrollen bei 320–1280 px. Dazu die eigenen Prüfungen der Seite.
