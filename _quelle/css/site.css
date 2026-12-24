@@ -5446,3 +5446,7 @@ footer a:focus-visible { outline-color: #f3c945; }
 /* Vergleichskarten komplett klickbar: Klicks auf die Bildunterschrift gehen durch zum Kartenlink, die Credit-Links darin bleiben eigene Links */
 .pair figcaption{pointer-events:none}
 .pair figcaption a{pointer-events:auto;position:relative;z-index:2}
+
+/* <picture> (AVIF mit WebP-Rückfall) verhält sich wie das Bild darin */
+picture { display: contents; }
+picture > source { display: none; }

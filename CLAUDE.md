@@ -38,4 +38,5 @@ Gilt gleich für Vogel-, Waldtier-, Meeres- und Gartentierkompass. Dieser Abschn
 - Gestaltung: `_quelle/css/site.css` bearbeiten, dann `npm --prefix tools/css run build` und neu bauen.
 - Nach inhaltlichen Änderungen `STAND_ISO` und `STAND_DE` in `_quelle/gtk/config.py` anpassen.
 - Startseite auf dem Handy (bis 760 px): Ohne Suche und Filter stehen nur 12 Arten da, der Rest kommt über „Alle … Arten anzeigen“. Der Verlaufseintrag (`history.state.alle`) merkt sich die offene Liste für „Zurück“. „Weiter entdecken“ zeigt dort nur Einträge mit `data-top` (6 Stück), der Rest kommt per Knopf; bei Saisonwechsel die Auswahl prüfen.
+- Fotos werden als AVIF ausgeliefert (WebP als Rückfall). Nach neuen oder geänderten Fotos in `_quelle/`: `python3 -m tools.avif`.
 - `tools/assets.py` nicht komplett ausführen: `main()` überschreibt die echten Fotos mit Platzhaltern.
