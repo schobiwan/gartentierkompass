@@ -3,6 +3,9 @@
 # Jede Aussage stammt aus den bei der Seite genannten Quellen (Igel- und Insektenseite: NABU, abgerufen am 9. Dezember 2026; die beiden Seiten vom 11. Dezember 2026 haben ihr eigenes "abgerufen"). Nichts ergänzen, was dort nicht steht.
 
 QUELLEN_STAND = "9. Dezember 2026"
+N_FLEDER = "https://www.nabu.de/aktiv-werden/tieren-helfen/verletztes-tier-gefunden/tipps-beim-fund-von-verirrten-fledermaeusen"
+N_FLEDER_WINTER = "https://schleswig-holstein.nabu.de/tiere-und-pflanzen/saeugetiere/fledermaeuse/fledermausschutz/02980.html"
+N_FLEDER_BB = "https://brandenburg.nabu.de/tiere-und-pflanzen/saeugetiere/fledermaeuse/34048.html"
 U_EICHHORN = "https://utopia.de/ratgeber/eichhoernchen-fuettern-was-sie-fressen-und-was-du-beachten-solltest_152677/"
 U_EICHHORN_WINTER = "https://utopia.de/ratgeber/anhaltend-kalter-winter-so-kannst-du-eichhoernchen-jetzt-helfen_883864/"
 GJ_EICHHORN = "https://www.gartenjournal.net/eichhoernchen-fuettern"
@@ -101,6 +104,44 @@ WINTER = {
               ("Utopia: Winter – so kannst du Eichhörnchen jetzt helfen", U_EICHHORN_WINTER),
               ("gartenjournal.net: Was fressen Eichhörnchen?", GJ_EICHHORN),
               ("gartenjournal.net: Eichhörnchen-Futterhaus", GJ_FUTTERHAUS)],
+ },
+ "fledermaus-im-winter-gefunden": {
+  "title": "Fledermaus im Haus im Winter gefunden: was tun?",
+  "nav": "Fledermaus im Haus", "navsub": "Winterfund: was tun und wen anrufen",
+  "desc": "Fledermaus im Winter im Haus gefunden: nicht wecken, nur mit Handschuhen oder Tuch anfassen und beim NABU beraten lassen. Die Schritte, mit Quellen.",
+  "published": "2026-12-26", "abgerufen": "26. Dezember 2026",
+  "intro": "Eine Fledermaus im Winter im Keller, im Treppenhaus oder im Wohnzimmer: Jetzt ist Ruhe wichtig. Im Winterschlaf kostet jedes Aufwachen viel Energie. Hier steht, wann du sie schlafen lässt, wie du sie sicher aufnimmst und wen du fragst.",
+  "kurz": "Schläft die Fledermaus an einem sicheren Platz, weck sie nicht. Liegt sie im Wohnraum, ist sie schwach oder verletzt, nimm sie nur mit Handschuhen oder Tuch auf, setz sie in einen Karton und ruf die NABU-Beratung an: 030 284984-5000.",
+  "sections": [
+   ("lage", "Schlafen lassen oder helfen?", "",
+    "cols", [("In Ruhe lassen", ["Sie hängt oder sitzt schlafend an einem ruhigen, geschützten Platz, etwa im Keller", "Niemand und keine Katze kommt an sie heran"]),
+             ("Hilfe holen", ["Sie fliegt im Wohnraum umher oder liegt am Boden", "Sie wirkt schwach oder sehr mager", "Sie ist verletzt oder eine Katze hatte sie im Maul"])],
+    "Alle Fledermausarten sind streng geschützt. Fangen und Stören ist verboten, kranke und verletzte Tiere darfst du nur kurz zur Pflege aufnehmen."),
+   ("tun", "Was du tun kannst", "",
+    "tips", [("Nur mit Handschuhen oder Tuch", "Fass eine Fledermaus nie mit bloßen Händen an. Kleine Tiere nimmst du behutsam mit einem Handtuch oder Handschuh auf."),
+             ("In einen Karton setzen", "Leg ihn mit Küchenkrepp aus und schneide viele schmale Schlitze in den Deckel. Stell ihn an einen ruhigen Platz, möglichst kühl, aber frostfrei."),
+             ("Wasser anbieten, nicht füttern", "Halt ihr mit einem weichen Pinsel oder einer Pipette etwas Wasser ans Maul. Füttere nur nach Rücksprache mit Fachleuten."),
+             ("Beratung anrufen", "Das NABU-Fledermaustelefon erreichst du unter 030 284984-5000. In Schleswig-Holstein gibt es die Hotline 0700 23000023. Hab etwas Geduld, falls du warten musst."),
+             ("Bei Frost nicht ins Freie setzen", "Wann und wo das Tier wieder hinaus kann, klärst du mit der Beratung. Verletzte Tiere gehören in eine Tierarztpraxis."),
+             ("Schläfer im Brennholz", "Setz sie mit dem Handschuh behutsam in einen anderen Holzstapel, der in diesem Winter nicht angerührt wird, möglichst tief zwischen die Scheite.")], ""),
+   ("biss", "Was, wenn sie gebissen hat?", "",
+    "tips", [("Wunde sofort reinigen", "Wasch die Stelle gründlich mit Wasser und Seife."),
+             ("Gleich zum Arzt", "Geh unverzüglich in eine Arztpraxis oder ins Krankenhaus. Tollwut bei Fledermäusen ist laut NABU extrem selten, abklären musst du einen Biss trotzdem.")], ""),
+  ],
+  "faq": [("Soll ich eine schlafende Fledermaus im Winter wecken?", "Nein. Jedes Aufwachen kostet sie viel Energie. Sitzt sie an einem sicheren Platz, lass sie in Ruhe."),
+          ("Darf ich eine Fledermaus anfassen?", "Nur mit Handschuhen oder einem Tuch, nie mit bloßen Händen. So schützt du dich vor Bissen und schonst das Tier."),
+          ("Wen rufe ich an?", "Das NABU-Fledermaustelefon unter 030 284984-5000. In Schleswig-Holstein hilft die Hotline 0700 23000023."),
+          ("Darf ich die Fledermaus behalten?", "Nein. Kranke oder verletzte Tiere darfst du nur kurz zur Pflege aufnehmen und musst sie wieder freilassen, sobald sie gesund sind.")],
+  "hinweis": "Kein Ersatz für den Rat einer Fledermausberatung, Tierarztpraxis oder Arztpraxis.",
+  "species": ["zwergfledermaus"],
+  "more": [("arten/zwergfledermaus/", "Zwergfledermaus", "Unsere häufigste Fledermaus: Merkmale und wie du ihr hilfst."),
+           ("https://waldtierkompass.de/waldjahr/fransenfledermaus-tier-des-jahres-2027/", "Fransenfledermaus: Tier des Jahres 2027", "Mehr im Waldtierkompass."),
+           ("gartenjahr/januar/", "Der Garten im Januar", "Wer jetzt unterwegs ist und was zu tun ist."),
+           ("ratgeber/igel-im-winter/", "Igel im Winter", "Wann ein Igel Hilfe braucht und wann nicht."),
+           ("ratgeber/nuetzlinge/", "Nützlinge fördern", "Totholz, Laubhaufen und Nisthilfen für Helfer im Garten.")],
+  "sources": [("NABU: Tipps beim Fund von verirrten Fledermäusen", N_FLEDER),
+              ("NABU Schleswig-Holstein: Fledermaus im Winter gefunden", N_FLEDER_WINTER),
+              ("NABU Brandenburg: Fledermaus gefunden, was nun?", N_FLEDER_BB)],
  },
  "insekten-ueberwintern": {
   "title": "Wo überwintern Insekten im Garten?",

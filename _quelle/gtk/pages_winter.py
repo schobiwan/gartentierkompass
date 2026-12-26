@@ -1,4 +1,4 @@
-"""Winterseiten: Igel im Winter, Überwinterung von Insekten, Marienkäfer im Haus, Tiere im Weihnachtsbaum, Eichhörnchen füttern (Quellen: siehe data/winter.py)."""
+"""Winterseiten: Igel im Winter, Überwinterung von Insekten, Marienkäfer im Haus, Tiere im Weihnachtsbaum, Eichhörnchen füttern, Fledermaus im Haus (Quellen: siehe data/winter.py)."""
 
 from data.winter import QUELLEN_STAND, WINTER
 from gtk.config import AUTHOR, ORG_ID, SITE, SP, STAND_DE, STAND_ISO
