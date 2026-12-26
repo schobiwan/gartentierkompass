@@ -3515,6 +3515,14 @@ main:has( > .gearband:last-child) + footer,main:has( > section:last-child > .gea
   right: 0;
 }
 
+@media (width > 960px) {
+  .mpanel ul {
+    max-height: calc(100vh - 140px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+}
+
 .mpanel .mintro {
   color: var(--muted);
   margin: 2px 10px 8px;
