@@ -111,7 +111,10 @@ def page_species(s):
     more = (f'<li><a href="{wiki}" target="_blank" rel="noopener">Wikipedia: {e(N)}{NEWWIN}</a></li>'
             f'<li><a href="https://www.inaturalist.org/search?q={quote_plus(s["latin"])}" target="_blank" rel="noopener">Beobachtungen bei iNaturalist{NEWWIN}</a></li>')
     if s["grp"] in ("Säugetiere", "Amphibien & Reptilien"):
-        more += '<li><a href="https://waldtierkompass.de/" rel="noopener">Mehr Wildtiere im Waldtierkompass</a></li>'
+        if k == "eichhoernchen":
+            more += '<li><a href="https://waldtierkompass.de/arten/eichhoernchen/" rel="noopener">Eichhörnchen im Waldtierkompass</a></li>'
+        else:
+            more += '<li><a href="https://waldtierkompass.de/" rel="noopener">Mehr Wildtiere im Waldtierkompass</a></li>'
         if k == "zwergfledermaus":
             more += '<li><a href="https://waldtierkompass.de/waldjahr/fransenfledermaus-tier-des-jahres-2027/" rel="noopener">Eine weitere heimische Fledermaus, die Fransenfledermaus, ist Tier des Jahres 2027 – mehr im Waldtierkompass</a></li>'
     else:

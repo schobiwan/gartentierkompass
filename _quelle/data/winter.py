@@ -3,6 +3,10 @@
 # Jede Aussage stammt aus den bei der Seite genannten Quellen (Igel- und Insektenseite: NABU, abgerufen am 9. Dezember 2026; die beiden Seiten vom 11. Dezember 2026 haben ihr eigenes "abgerufen"). Nichts ergänzen, was dort nicht steht.
 
 QUELLEN_STAND = "9. Dezember 2026"
+U_EICHHORN = "https://utopia.de/ratgeber/eichhoernchen-fuettern-was-sie-fressen-und-was-du-beachten-solltest_152677/"
+U_EICHHORN_WINTER = "https://utopia.de/ratgeber/anhaltend-kalter-winter-so-kannst-du-eichhoernchen-jetzt-helfen_883864/"
+GJ_EICHHORN = "https://www.gartenjournal.net/eichhoernchen-fuettern"
+GJ_FUTTERHAUS = "https://www.gartenjournal.net/eichhoernchen-futterhaus"
 
 N_IGEL = "https://www.nabu.de/umwelt-und-ressourcen/oekologisch-leben/balkon-und-garten/tiere/saeugetiere/00755.html"
 N_IGEL_WINTER = "https://www.nabu.de/aktiv-werden/naturnah-gaertnern/tiere-im-garten/winterquartiere/unterschlupf-fuer-igel-im-winter"
@@ -19,6 +23,7 @@ BK_BAUM = "https://www.berliner-kurier.de/article/milben-laeuse-zecken-spinnen-j
 N_WINTER = "https://www.nabu.de/umwelt-und-ressourcen/oekologisch-leben/balkon-und-garten/pflege/saisonal/winter/23324.html"
 
 # Pro Seite: title, nav, navsub, desc, intro, kurz, sections, faq, species (Artseiten, die auf die Seite verweisen), more, sources.
+# "ad" (freiwillig): (Überschrift, Einleitung, [(Linktext, Amazon-Suche)]) – reine Textlinks nach den Ratschlägen. "more": Pfad oder volle Adresse einer Schwesterseite.
 # Abschnitt: (id, Überschrift, Einleitung, Art, Inhalt)
 #   Art "cols":  Inhalt = [(Überschrift, [Punkte]), …]
 #   Art "tips":  Inhalt = [(Titel, Text), …]
@@ -58,6 +63,44 @@ WINTER = {
   "sources": [("NABU: Igel im Garten – Unterschlupf für Winterschläfer", N_IGEL),
               ("NABU: Unterschlupf für Igel im Winter", N_IGEL_WINTER),
               ("NABU: Der Igel im Porträt", N_IGEL_PORTRAET)],
+ },
+ "eichhoernchen-fuettern": {
+  "title": "Eichhörnchen im Winter füttern: was erlaubt ist und was nicht",
+  "title_tag": "Eichhörnchen im Winter füttern: Was ist erlaubt?",
+  "nav": "Eichhörnchen füttern", "navsub": "Was im Winter erlaubt ist und was nicht",
+  "desc": "Eichhörnchen im Winter füttern: welche Nüsse und Samen geeignet sind, was tabu ist, wo die Futterstelle hängt und warum Wasser wichtig ist.",
+  "published": "2026-12-26", "abgerufen": "26. Dezember 2026",
+  "intro": "Eichhörnchen halten keinen Winterschlaf. Sie ruhen bei Kälte in ihrem Kobel und kommen heraus, um ihre Vorräte zu suchen. In der Stadt oder nach einem mageren Nussjahr kannst du ihnen mit dem richtigen Futter helfen.",
+  "kurz": "Geeignet sind Haselnüsse und Walnüsse mit Schale, Bucheckern, Esskastanien und Sonnenblumenkerne. Mandeln, Erdnüsse, Brot und Milchprodukte sind tabu. Füttere erhöht, nur im Herbst und Winter, und stell Wasser dazu.",
+  "sections": [
+   ("futter", "Was dürfen Eichhörnchen fressen?",
+    "Zufüttern ist im Normalfall nicht nötig. Wenn du es tust, biete naturbelassenes Futter ohne Salz, Zucker und Gewürze an.",
+    "cols", [("Geeignet", ["Haselnüsse mit Schale", "Walnüsse mit Schale", "Bucheckern", "Esskastanien (Maronen)", "Sonnenblumenkerne"]),
+             ("Tabu", ["Mandeln", "Erdnüsse", "Brot", "Milchprodukte", "Gesalzenes und Gewürztes", "Schimmeliges Futter"])],
+    "Bei Erdnüssen sind sich die Quellen nicht einig. Utopia und der Deutsche Tierschutzbund raten ab, gartenjournal.net nennt sie als beliebtes Futter. Lass sie im Zweifel weg."),
+   ("wie", "So fütterst du richtig", "",
+    "tips", [("Erhöht anbieten", "Häng das Futterhaus in etwa zwei Metern Höhe oder höher an einen Baumstamm, nicht an den Boden. So sind die Tiere besser vor Katzen und Hunden geschützt und kommen schnell in den Baum."),
+             ("Nur im Herbst und Winter", "Füttere nicht das ganze Jahr. Eine Expertin rät im Utopia-Beitrag, ungefähr Ende Februar aufzuhören."),
+             ("Wasser nicht vergessen", "Stell eine flache Schale mit frischem Wasser dazu, auch im Winter. Wechsle das Wasser oft und wische die Schale aus."),
+             ("Sauber halten", "Reinige die Futterstelle regelmäßig. Füll lieber wenig nach und dafür öfter, damit nichts schimmelt."),
+             ("Abstand halten", "Füttere nicht aus der Hand, damit die Tiere ihre Scheu behalten.")], ""),
+  ],
+  "ad": ("Futterhaus und Nüsse kaufen", "Kaufen musst du nichts, eine stabile, trockene Futterstelle tut es auch. Wenn du etwas suchst, achte beim Futterhaus auf unbehandeltes Holz und bei Nüssen auf ungesalzene Ware mit Schale.",
+         [("Futterhaus für Eichhörnchen bei Amazon", "Eichhörnchen Futterhaus Holz unbehandelt"), ("Haselnüsse mit Schale bei Amazon", "Haselnüsse in der Schale ungesalzen")]),
+  "faq": [("Darf ich Eichhörnchen Mandeln oder Erdnüsse geben?", "Nein. Utopia und der Deutsche Tierschutzbund raten von beiden ab. Nimm lieber Haselnüsse und Walnüsse mit Schale."),
+          ("Warum Nüsse mit Schale?", "Die Zähne der Eichhörnchen wachsen ständig nach. Harte Nüsse helfen, sie abzunutzen."),
+          ("Wann soll ich füttern?", "Nur im Herbst und Winter, vor allem in der Stadt oder bei knappem Angebot. Das ganze Jahr über solltest du nicht füttern."),
+          ("Halten Eichhörnchen Winterschlaf?", "Nein. Sie ruhen bei Kälte in ihrem Kobel und müssen zwischendurch hinaus, um zu fressen und zu trinken.")],
+  "species": ["eichhoernchen"],
+  "more": [("arten/eichhoernchen/", "Eichhörnchen im Porträt", "Merkmale, Lebensweise und wie du ihm im Garten hilfst."),
+           ("gartenjahr/januar/", "Der Garten im Januar", "Wer jetzt unterwegs ist und was zu tun ist."),
+           ("https://waldtierkompass.de/arten/eichhoernchen/", "Eichhörnchen im Waldtierkompass", "Spuren, Kobel und Leben im Wald."),
+           ("ratgeber/igel-im-winter/", "Igel im Winter", "Wann ein Igel Hilfe braucht und wann nicht."),
+           ("ratgeber/nuetzlinge/", "Nützlinge fördern", "Totholz, Laubhaufen und Nisthilfen für Helfer im Garten.")],
+  "sources": [("Utopia: Eichhörnchen füttern – was sie fressen und was du beachten solltest", U_EICHHORN),
+              ("Utopia: Winter – so kannst du Eichhörnchen jetzt helfen", U_EICHHORN_WINTER),
+              ("gartenjournal.net: Was fressen Eichhörnchen?", GJ_EICHHORN),
+              ("gartenjournal.net: Eichhörnchen-Futterhaus", GJ_FUTTERHAUS)],
  },
  "insekten-ueberwintern": {
   "title": "Wo überwintern Insekten im Garten?",

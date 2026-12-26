@@ -70,6 +70,7 @@ def page_home():
                f'<li><a href="ratgeber/kohlweisslinge/index.html"><b>Kohlweißling abwehren</b><span>Raupen am Kohl erkennen und mit Netz und Absammeln ohne Gift fernhalten.</span></a></li>'
                f'<li><a href="ratgeber/gartenlaubkaefer-bekaempfen/index.html"><b>Gartenlaubkäfer bekämpfen</b><span>Engerlinge im Rasen: was eine Falle leistet und wann Nematoden wirken.</span></a></li>'
                f'<li data-top><a href="ratgeber/igel-im-winter/index.html"><b>Igel im Winter</b><span>Wann ein Igel Hilfe braucht und wann du ihn besser in Ruhe lässt.</span></a></li>'
+               f'<li><a href="ratgeber/eichhoernchen-fuettern/index.html"><b>Eichhörnchen füttern</b><span>Welche Nüsse im Winter erlaubt sind und was tabu ist.</span></a></li>'
                f'<li><a href="ratgeber/insekten-ueberwintern/index.html"><b>Insekten im Winter</b><span>Wo Marienkäfer, Hummeln und Falter überwintern und was du im Garten lassen solltest.</span></a></li>'
                f'<li><a href="ratgeber/marienkaefer-in-der-wohnung-im-winter/index.html"><b>Marienkäfer im Haus</b><span>Warum die warme Wohnung kein Winterquartier ist und wie du den Käfern hilfst.</span></a></li>'
                f'<li><a href="ratgeber/insekten-im-weihnachtsbaum/index.html"><b>Tiere im Weihnachtsbaum</b><span>Wer mit dem Baum ins Haus kommt, ob es gefährlich ist und was vorher hilft.</span></a></li>'
