@@ -178,7 +178,7 @@ RATGEBER = {
    ("florfliege", "Florfliege", ["Blattläuse, Spinnmilben", "Blüten, kühler Raum zum Überwintern", "gering", "Sehr wirksam, die Larven fressen viel"]),
    ("ohrwurm", "Ohrwurm", ["Blattläuse, Insekteneier", "Ohrwurmtopf im Obstbaum", "gering", "Einfach und günstig, ideal für Obstbäume"]),
    ("igel", "Igel, Kröte, Blindschleiche", ["Schnecken, Käfer, Larven", "Laubhaufen, Durchgang im Zaun, Teich", "mittel", "Die besten Helfer gegen Schnecken"]),
-   ("bestaeuber", "Wildbienen und Hummeln", ["Pollen und Nektar", "Nisthilfe, heimische Blüten", "gering", "Für mehr Obst und Gemüse"]),
+   ("nisthilfen", "Wildbienen und Hummeln", ["Pollen und Nektar", "Nisthilfe, heimische Blüten", "gering", "Für mehr Obst und Gemüse"]),
   ],
   "sections": [
    ("marienkaefer", "Marienkäfer und Florfliege", "Die wichtigsten Blattlausjäger.",

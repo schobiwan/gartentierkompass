@@ -6,7 +6,7 @@
   "scripts": {
     "build": "python3 build.py",
     "check": "python3 -m tools.check",
-    "test": "python3 -m tools.check && node tests/kompass/seiten.mjs",
+    "test": "python3 -m tools.check && node tests/kompass/seiten.mjs && node tests/kompass/bedienung.mjs",
     "test:seiten": "node tests/kompass/seiten.mjs",
     "perf": "node tests/kompass/perf.mjs"
   },

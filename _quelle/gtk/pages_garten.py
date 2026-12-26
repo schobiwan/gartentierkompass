@@ -55,7 +55,7 @@ def page_year():
 
 def page_gear():
     R = "../"
-    secs = "".join(f'<h2 class="h3 gear-h">{e(t)}</h2><ul class="products">{"".join(product(R, k) for k, v in PRODUCTS.items() if v[6] == sid)}</ul>' for sid, t in GEAR_SECTIONS)
+    secs = "".join(f'<h2 class="h3 gear-h" id="{sid}">{e(t)}</h2><ul class="products">{"".join(product(R, k) for k, v in PRODUCTS.items() if v[6] == sid)}</ul>' for sid, t in GEAR_SECTIONS)
     body = (head(R, f"Ausrüstung für den Naturgarten · {SITE}", "Nützlinge, Schneckenzaun, Kulturschutznetz, Nisthilfen und Becherlupe: was im naturnahen Garten wirklich hilft.", "ausruestung/") + nav(R, "gear") +
             '<main id="main" tabindex="-1"> ' + crumbs(R, [("Ausrüstung", "ausruestung/")]) +
             '<section class="block page"> <div class="wrap"> <h1>Ausrüstung für den Naturgarten</h1> <p class="intro">Ein naturnaher Garten braucht vor allem Geduld und ein paar wilde Ecken. Diese Dinge helfen dir, Tiere zu beobachten, Helfer anzusiedeln und Gemüse ohne Gift zu schützen.</p> '
@@ -78,7 +78,8 @@ def page_ratgeber():
         tips = "".join(f"<li><b>{e(a)}</b><span>{e(x)}</span></li>" for a, x in d["tips"])
         faq = faq_block(d["faq"])
         best = (f'<section class="block" aria-labelledby="h-best"> <div class="wrap"> <h2 id="h-best">Tier noch unbekannt?</h2> <p class="intro">Nach Aussehen bestimmen:</p> {merkmal_links("../../", RATGEBER_BESTIMMEN[slug])} </div> </section> ') if slug in RATGEBER_BESTIMMEN else ""
-        rel = "".join(card(R, SP[k], i) for i, k in enumerate(d["related"]))
+        own = {s[0] for s in d["sections"]}
+        rel = "".join(card(R, SP[k], i, anchor=k not in own) for i, k in enumerate(d["related"]))
         ld = [{"@context": "https://schema.org", "@type": "Article", "headline": d["title"], "inLanguage": "de-DE", "author": AUTHOR, "publisher": {"@id": ORG_ID}, "datePublished": "2026-11-08", "dateModified": STAND_ISO},
               faq_page_ld(d["faq"])]
         body = (head(R, f'{d["title"]} · {SITE}', d["desc"], f"ratgeber/{slug}/", "article", ld=ld) + nav(R, "garten") +
