@@ -159,6 +159,12 @@ async function wege() {
       const q = await page.evaluate(() => { const d = document.getElementById('sdlg'), r = d.getBoundingClientRect(); return { auf: d.open, im: r.left >= -1 && r.right <= innerWidth + 1 && r.top >= -1, treffer: d.querySelectorAll('#sresults a').length }; });
       if (!q.auf || !q.im || !q.treffer) bad.push(`${art} Suche: ${!q.auf ? 'öffnet nicht' : !q.im ? 'ragt aus dem Bild' : 'keine Treffer beim Tippen'}`);
       await page.locator('#sclose').click(); if (await page.evaluate(() => document.getElementById('sdlg').open)) bad.push(`${art} Suche: „Schließen“ geht nicht`);
+      // Auch die Startseite öffnet dieses Fenster; ein zweiter Klick aufs Such-Icon schließt es
+      await page.goto(B + '/', { waitUntil: 'networkidle' });
+      const r = await page.locator('#navsearch').boundingBox(), xy = [r.x + r.width / 2, r.y + r.height / 2];
+      const klick = async () => { await (finger ? page.touchscreen.tap(...xy) : page.mouse.click(...xy)); await pause(page); return page.evaluate(() => document.getElementById('sdlg').open); };
+      if (!await klick()) bad.push(`${art} Suche: öffnet auf der Startseite nicht`);
+      else if (await klick()) bad.push(`${art} Suche: zweiter Klick aufs Icon schließt nicht`);
     }
     await ctx.close();
   }
