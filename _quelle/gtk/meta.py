@@ -27,7 +27,12 @@ def meta_files():
     urls = ["", "arten/", "ausruestung/", "bildnachweis/", "datenschutz/", "impressum/", "schadbilder/", "unterscheiden/", "gartenjahr/", "merkmale/", "groessen/"] + [f"ratgeber/{r}/" for r in RATGEBER] + [f"ratgeber/{w}/" for w in WINTER] + ["geschenke/", "ueber/", "links/", "insektensommer/"]
     urls += [f"merkmale/{m[0]}/" for m in MERKMALE]
     urls += [f"arten/{s['key']}/" for s in S] + [f"unterscheiden/{p[0]}/" for p in PAIRS] + [f"gartenjahr/{m}/" for m in MS]
-    write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"  <url><loc>{BASE}{u}</loc><lastmod>{STAND_ISO}</lastmod></url>\n" for u in urls) + "</urlset>\n")
+    # Fotos, um die es auf der Seite geht, für die Google-Bildersuche
+    imgs = {f"arten/{s['key']}/": [s["key"]] for s in S}
+    imgs.update({f"unterscheiden/{p[0]}/": [p[1], p[2]] for p in PAIRS})
+    imgs.update({f"merkmale/{m[0]}/": [k for k, _ in m[4]] for m in MERKMALE})
+    img = lambda u: "".join(f"<image:image><image:loc>{BASE}photos/{k}.webp</image:loc></image:image>" for k in imgs.get(u, []))
+    write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n' + "".join(f"  <url><loc>{BASE}{u}</loc><lastmod>{STAND_ISO}</lastmod>{img(u)}</url>\n" for u in urls) + "</urlset>\n")
     write("robots.txt", f"User-agent: *\nAllow: /\nSitemap: {BASE}sitemap.xml\n")
     write("site.webmanifest", json.dumps({"name": SITE, "short_name": SITE, "lang": "de", "start_url": "/", "display": "standalone", "background_color": "#fafbf7", "theme_color": "#2c5e38",
            "icons": [{"src": "/icon-192.png", "sizes": "192x192", "type": "image/png"}, {"src": "/icon-512.png", "sizes": "512x512", "type": "image/png"}, {"src": "/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}]}, indent=1))
