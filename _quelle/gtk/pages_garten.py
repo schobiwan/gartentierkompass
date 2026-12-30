@@ -26,7 +26,7 @@ def cal_table(R):
 
 def page_year():
     R = "../"
-    ml = "".join(f'<li data-month="{m}"><a href="{R}gartenjahr/{MS[m-1]}/index.html"><b>{MN[m-1]}</b><span>{sum(1 for s in S if m in s["present"])} aktiv, {sum(1 for s in S if m in s["peak"])} in Hauptzeit</span></a></li>' for m in range(1, 13))
+    ml = "".join(f'<li data-month="{m}"><a href="{R}gartenjahr/{MS[m-1]}/index.html"><b>{MN[m-1]}</b><span>{sum(1 for s in S if m in s["present"])} aktiv{f", {n} in Hauptzeit" if (n := sum(1 for s in S if m in s["peak"])) else ""}</span></a></li>' for m in range(1, 13))
     yl = "".join(f'<li data-month="{m}"><b>{MN[m-1]}</b><span>{e(MONTH_EVENTS[m][0])}</span></li>' for m in range(1, 13))
     legend = '<p class="legend"><span><i></i>kaum zu sehen</span><span><i class="p"></i>aktiv</span><span><i class="h"></i>beste Zeit</span><span><i class="now"></i>aktueller Monat</span></p>'
     body = (head(R, f"Das Gartenjahr: wer ist wann im Garten? · {SITE}", "Krötenwanderung, Schneckenzeit, Leimring und Winterquartier: was im Garten wann passiert, mit Kalender für alle Arten.", "gartenjahr/") + nav(R, "jahr") +
@@ -40,15 +40,17 @@ def page_year():
         pk = sorted([s for s in S if m in s["peak"]], key=lambda x: x["name"])
         pr = sorted([s for s in S if m in s["present"] and m not in s["peak"]], key=lambda x: x["name"])
         pv, nx = (m - 2) % 12 + 1, m % 12 + 1
+        haupt = "" if not pk else "1 Art hat jetzt Hauptzeit. " if len(pk) == 1 else f"{len(pk)} Arten haben jetzt Hauptzeit. "
+        davon = f", {len(pk)} davon in ihrer Hauptzeit" if pk else ""
         sec_pk = (f'<section class="block" aria-labelledby="h-pk"><div class="wrap"><h2 id="h-pk">Jetzt besonders gut zu beobachten</h2><ul class="grid">{"".join(card(R, s, i, eager=i < 4) for i, s in enumerate(pk))}</ul></div></section>' if pk else "")
         sec_pr = (f'<section class="block" aria-labelledby="h-pr"><div class="wrap"><h2 id="h-pr">Außerdem unterwegs</h2><ul class="grid">{"".join(card(R, s, i) for i, s in enumerate(pr))}</ul></div></section>' if pr else "")
         mk = [x[0] for x in MERKMALE if any(m in SP[k]["peak"] for k, _ in x[4])]
         sec_b = (f'<section class="block" aria-labelledby="h-best"><div class="wrap"><h2 id="h-best">Im {MN[m-1]} bestimmen</h2><p class="intro">Diese Tiere haben jetzt Hauptzeit. Nach Aussehen findest du sie hier:</p>{merkmal_links(R, mk)}</div></section>' if mk else "")
         sec_w = (f'<section class="block" aria-labelledby="h-win"><div class="wrap"><h2 id="h-win">Der Winter im Garten</h2><ul class="explore">'
                  + "".join(f'<li><a href="{R}ratgeber/{w}/index.html"><b>{e(d["nav"])}</b><span>{e(d["navsub"])}</span></a></li>' for w, d in WINTER.items()) + '</ul></div></section>') if m in (10, 11, 12, 1, 2, 3) else ""
-        body = (head(R, fit_title(f"Gartentiere im {MN[m-1]}: wer ist jetzt aktiv?", f"Der Garten im {MN[m-1]}"), fit_desc(f"Was im {MN[m-1]} im Garten los ist: {MONTH_EVENTS[m][0]} {len(pk)} Arten haben jetzt Hauptzeit. {MONTH_EVENTS[m][1]}"), f"gartenjahr/{MS[m-1]}/") + nav(R, "jahr") +
+        body = (head(R, fit_title(f"Gartentiere im {MN[m-1]}: wer ist jetzt aktiv?", f"Der Garten im {MN[m-1]}"), fit_desc(f"Was im {MN[m-1]} im Garten los ist: {MONTH_EVENTS[m][0]} {haupt}{MONTH_EVENTS[m][1]}"), f"gartenjahr/{MS[m-1]}/") + nav(R, "jahr") +
                 '<main id="main" tabindex="-1"> ' + crumbs(R, [("Gartenjahr", "gartenjahr/"), (MN[m-1], f"gartenjahr/{MS[m-1]}/")]) +
-                f'<section class="block page"> <div class="wrap"> <h1>Der Garten im {MN[m-1]}</h1> <p class="intro">{len(pk) + len(pr)} der {len(S)} Arten sind im {MN[m-1]} aktiv, {len(pk)} davon in ihrer Hauptzeit.</p> '
+                f'<section class="block page"> <div class="wrap"> <h1>Der Garten im {MN[m-1]}</h1> <p class="intro">{len(pk) + len(pr)} der {len(S)} Arten sind im {MN[m-1]} aktiv{davon}.</p> '
                 f'<ul class="evlist">{"".join(f"<li>{e(x)}</li>" for x in MONTH_EVENTS[m])}</ul> <p class="actions"><a class="btn ghost" href="{R}gartenjahr/{MS[pv-1]}/index.html">← {MN[pv-1]}</a> <a class="btn ghost" href="{R}gartenjahr/{MS[nx-1]}/index.html">{MN[nx-1]} →</a></p> </div> </section>\n'
                 f'{sec_pk}{sec_pr}{sec_b}{sec_w}<section class="gearband" aria-labelledby="h-gear"><div class="wrap"><div class="head-row"><h2 id="h-gear">Passend zum {MN[m-1]}</h2></div><ul class="products">{"".join(product(R, p) for p in MONTH_PRODS[m])}</ul>{ADNOTE}</div></section> </main> ' + footer(R))
         write(f"gartenjahr/{MS[m-1]}/index.html", body)
