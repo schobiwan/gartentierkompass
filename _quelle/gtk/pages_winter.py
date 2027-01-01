@@ -22,7 +22,7 @@ def _section(R, sid, h2, intro, kind, content, note):
         th = "".join(f'<th scope="col">{e(h)}</th>' for h in head_) + '<th scope="col">Passende Arten</th>'
         trs = "".join(f'<tr><th scope="row">{e(g)}</th><td data-label="{e(head_[1])}">{e(txt)}</td><td data-label="Passende Arten">'
                       + ", ".join(f'<a href="{R}arten/{k}/index.html">{e(SP[k]["name"])}</a>' for k in keys) + "</td></tr>" for g, txt, keys in rows)
-        out += (f' <div class="cmp-wrap" tabindex="0" role="region" aria-label="Überwinterung nach Gruppe, seitlich scrollbar"><table class="cmp"> '
+        out += (f' <div class="cmp-wrap" tabindex="0" role="region" aria-label="Überwinterung nach Gruppe"><table class="cmp"> '
                 f'<thead><tr>{th}</tr></thead> <tbody>{trs}</tbody> </table></div>')
     if note:
         out += f' <p class="yeartext">{e(note)}</p>'

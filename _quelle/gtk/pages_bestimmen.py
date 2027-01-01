@@ -106,7 +106,7 @@ def page_merkmale():
         if plus:
             trs = "".join(f'<tr><th scope="row"><a href="{R}arten/{k}/index.html">{e(SP[k]["name"])}</a></th><td data-label="Erkennen">{e(why)}</td><td data-label="Wo im Garten">{e(SP[k]["where"])}</td>'
                           f'<td data-label="Zu sehen">{e(month_range(SP[k]))}</td><td data-label="Rolle">{e(SP[k]["roleline"])}</td></tr>' for k, why in items)
-            cmp_ = (f'<h2 class="h3 mt" id="h-cmp">Kurzvergleich</h2> <div class="cmp-wrap" tabindex="0" role="region" aria-label="Kurzvergleich, seitlich scrollbar"><table class="cmp"> '
+            cmp_ = (f'<h2 class="h3 mt" id="h-cmp">Kurzvergleich</h2> <div class="cmp-wrap" tabindex="0" role="region" aria-label="Kurzvergleich"><table class="cmp"> '
                     f'<thead><tr><th scope="col">Art</th><th scope="col">Erkennen</th><th scope="col">Wo im Garten</th><th scope="col">Zu sehen</th><th scope="col">Rolle</th></tr></thead> <tbody>{trs}</tbody> </table></div> ')
         pairs_ = (f'<h2 class="h3 mt" id="h-vgl">Passende Vergleiche</h2> <ul class="pairs wide">{"".join(pair_card(R, q, "h3") for q in relp)}</ul> ') if relp else ""
         ol = "".join(f'<li><a href="{R}merkmale/{m[0]}/index.html">{e(m[2])}</a></li>' for m in others)

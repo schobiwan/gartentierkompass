@@ -10,11 +10,12 @@ from gtk.config import ACT, LATIN, MA, MN, NAMES, PHOTOS, POPRANK, PPHOTOS, STAT
 from gtk.layout import ADNOTE, ARROW
 from gtk.util import amazon, e, join_de
 
-def cred_short(R, key):
+def cred_short(R, key, cls=' class="cred"'):
+    """Auf Karten: Urheber und Lizenz als ein Link zur Zeile im Bildnachweis (eine Tab-Station je Foto)."""
     if key in PHOTOS:
         a, lic, _, _ = PHOTOS[key]
-        return f'<a class="cred" href="{R}bildnachweis/index.html#f-{key}">Foto: {e(a)}, {e(lic)}<span class="sr-only"> – Lizenzangaben im Bildnachweis</span></a>'
-    return f'<a class="cred" href="{R}bildnachweis/index.html#f-{key}">Illustration, Foto folgt<span class="sr-only"> – mehr im Bildnachweis</span></a>'
+        return f'<a{cls} href="{R}bildnachweis/index.html#f-{key}">Foto: {e(a)}, {e(lic)}<span class="sr-only"> – Lizenzangaben im Bildnachweis</span></a>'
+    return f'<a{cls} href="{R}bildnachweis/index.html#f-{key}">Illustration, Foto folgt<span class="sr-only"> – mehr im Bildnachweis</span></a>'
 
 def cred_long(key, cropped=True):
     if key in PHOTOS:
@@ -24,9 +25,10 @@ def cred_long(key, cropped=True):
                 + (", zugeschnitten" if cropped else ""))
     return "Illustration: Gartentierkompass"
 
-def cred_pop(inner):
-    """Fotonachweis als kleiner ©-Knopf in der Bildecke; Antippen zeigt Urheber und Lizenz."""
-    return (f'<details class="pcr"><summary><span aria-hidden="true">©</span><span class="sr-only">Fotonachweis</span></summary>'
+def cred_pop(inner, name):
+    """Fotonachweis als kleiner ©-Knopf in der Bildecke; Antippen zeigt Urheber und Lizenz.
+    name macht die vielen Knöpfe einer Seite für Screenreader unterscheidbar."""
+    return (f'<details class="pcr"><summary><span aria-hidden="true">©</span><span class="sr-only">Fotonachweis: {e(name)}</span></summary>'
             f'<span class="pcr-body">{inner}</span></details>')
 
 def cred_small(k):
@@ -54,7 +56,7 @@ def card(R, s, i, eager=False, anchor=True):
     ident = f' id="{s["key"]}"' if anchor else ""  # auf Ratgebern gleichen sich sonst Karten- und Abschnittskennung
     return (f'<li class="bird"{ident} style="--i:{i}" data-key="{s["key"]}" data-pop="{POPRANK[s["key"]]}" data-name="{e(s["name"])}" data-search="{e(search_text(s))}" data-grp="{e(s["grp"])}" '
             f'data-act="{s["act"]}" data-hab="{e("|".join(s["hab"]))}" data-size="{s["sz"]}" data-mid="{s["mid"]}" data-present="{",".join(map(str, s["present"]))}" data-peak="{",".join(map(str, s["peak"]))}"> '
-            f'{img(R, s["key"], "(max-width: 760px) 46vw, 320px", eager=eager)}{cred_pop(cred_short(R, s["key"]))} <div class="txt"> <h3><a class="open" href="{R}arten/{s["key"]}/index.html">{e(s["name"])}</a></h3> '
+            f'{img(R, s["key"], "(max-width: 760px) 46vw, 320px", eager=eager)}{cred_pop(cred_short(R, s["key"]), s["name"])} <div class="txt"> <h3><a class="open" href="{R}arten/{s["key"]}/index.html">{e(s["name"])}</a></h3> '
             f'<span class="meta"><span class="latin" lang="la">{e(s["latin"])}</span><span class="size">{e(s["size"])}</span></span> <span class="row">{role_badge(s)}{grp_tag(s)}</span> '
             f'<p class="short">{e(s["short"])}</p> </div> <span class="acts">{acts_html(s)}</span> </li>')
 
@@ -62,7 +64,7 @@ def mcard(R, href, imgkey, name, why, meta="", count=""):
     """Karte für Merkmal- und Auswahlseiten: Foto, Titel, Begründung, optional Anzahl-Schild und Zusatzzeile."""
     badge = f'<span class="mcount">{e(count)}</span>' if count else ""
     return (f'<li class="mcard"><a href="{href}"> {img(R, imgkey, "(max-width: 600px) 92vw, 300px", alt=ALT.get(imgkey, ""))} <span class="mname">{e(name)}{badge}</span><span class="mwhy">{e(why)}</span>'
-            + (f'<span class="mmeta">{e(meta)}</span>' if meta else "") + f' </a>{cred_pop(cred_long(imgkey, cropped=False))}</li>')
+            + (f'<span class="mmeta">{e(meta)}</span>' if meta else "") + f' </a>{cred_pop(cred_short(R, imgkey), NAMES[imgkey])}</li>')
 
 GUIDE_FOR = {}
 
@@ -132,7 +134,7 @@ def month_range(s):
 
 def pair_fig(R, key, sizes, eager, big=False):
     lat = f' <i lang="la">{e(LATIN[key])}</i>' if big else ""
-    return (f'<figure>{img(R, key, sizes, eager=eager, alt=ALT.get(key, NAMES[key] if (big and key in PHOTOS) else ""))}<figcaption>{e(NAMES[key])}{lat}<small>{cred_long(key, cropped=big)}</small></figcaption></figure>')
+    return (f'<figure>{img(R, key, sizes, eager=eager, alt=ALT.get(key, ""))}<figcaption>{e(NAMES[key])}{lat}<small>{cred_long(key) if big else cred_short(R, key, "")}</small></figcaption></figure>')
 
 def pair_card(R, p, h="h2"):
     slug, a, b, intro, short, rows, merk = p

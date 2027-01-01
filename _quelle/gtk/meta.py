@@ -6,6 +6,7 @@ import json
 import os
 import re
 import shutil
+from data.alts import ALT
 from data.more import PAIRS
 from data.species import GROUP_FORMS, ROLE, S
 from data.vk import MERKMALE, RATGEBER
@@ -64,17 +65,18 @@ def zaehlkarte_html():
     def thumb(k):
         im = Image.open(os.path.join(OUT, "photos", f"{k}-400.webp")).convert("RGB"); im.thumbnail((200, 160)); buf = io.BytesIO(); im.save(buf, "JPEG", quality=72)
         return "data:image/jpeg;base64," + base64.b64encode(buf.getvalue()).decode()
-    rows = "".join(f'<tr><td class="ph"><img src="{thumb(s["key"])}" alt=""></td><td><b>{e(s["name"])}</b><br><span>{e(s["marks"][0])}</span></td><td class="box"></td></tr>' for s in sp)
+    rows = "".join(f'<tr><td class="ph"><img src="{thumb(s["key"])}" alt="{e(ALT[s["key"]])}"></td><th scope="row"><b>{e(s["name"])}</b><br><span>{e(s["marks"][0])}</span></th><td class="box"></td></tr>' for s in sp)
+    extra = '<tr class="extra"><td></td><th scope="row"><b>Weitere Art:</b></th><td class="box"></td></tr>'
     css = open(os.path.join(OUT, "assets", "site.css"), encoding="utf-8").read()
     faces = "".join(re.findall(r"@font-face\{[^}]*\}", css)).replace("../fonts/", "fonts/")
     return f"""<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><title>Zählkarte Insektensommer – {SITE}</title><style>{faces}
-@page{{size:A4;margin:12mm 14mm}}body{{font-family:"Source Sans 3",sans-serif;color:#22332a;font-size:9.4pt;margin:0}}
+@page{{size:A4;margin:9mm 14mm}}body{{font-family:"Source Sans 3",sans-serif;color:#22332a;font-size:9.4pt;margin:0}}
 h1{{font-family:Literata,serif;font-weight:600;color:#22332a;font-size:19pt;margin:0}}.sub{{margin:2mm 0 3mm;color:#4f6355}}
 .meta{{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:3mm;margin:0 0 3mm}}.meta div{{border-bottom:.6pt solid #7d8f78;padding-top:5mm;font-size:8pt;color:#4f6355}}
-table{{width:100%;border-collapse:collapse}}td{{border-bottom:.5pt solid #dce3d6;padding:.75mm 2mm;vertical-align:middle}}td span{{color:#4f6355;font-size:8.3pt}}
+table{{width:100%;border-collapse:collapse}}thead th{{font-size:8pt;color:#4f6355;text-align:left;padding:0 2mm 1mm;border-bottom:.6pt solid #7d8f78}}thead th:first-child{{padding-left:0}}td,tbody th{{text-align:left;font-weight:400;border-bottom:.5pt solid #dce3d6;padding:.6mm 2mm;vertical-align:middle}}th span{{color:#4f6355;font-size:8.3pt}}
 .ph{{width:17mm;padding-left:0}}.ph img{{width:16mm;height:12mm;object-fit:cover;border-radius:1.5mm;display:block}}.box{{width:24mm}}.box::after{{content:"";display:block;height:7mm;border:.8pt solid #2c5e38;border-radius:1.5mm}}
 .extra td{{height:9mm}}.foot{{margin-top:3mm;font-size:7.6pt;color:#4f6355;line-height:1.45}}</style></head><body>
 <h1>Zählkarte Insektensommer</h1><p class="sub">Eine Stunde lang zählen, im Umkreis von etwa zehn Metern. Pro Art die höchste Zahl eintragen, die du gleichzeitig siehst. Melden auf insektensommer.de</p>
 <div class="meta"><div>Datum</div><div>Uhrzeit von – bis</div><div>Ort</div><div>Wetter</div></div>
-<table>{rows}<tr class="extra"><td></td><td><b>Weitere Art:</b></td><td class="box"></td></tr><tr class="extra"><td></td><td><b>Weitere Art:</b></td><td class="box"></td></tr></table>
+<table><thead><tr><th scope="col">Foto</th><th scope="col">Art und Merkmal</th><th scope="col">Anzahl</th></tr></thead><tbody>{rows}{extra * 2}</tbody></table>
 <p class="foot">Gartentierkompass · gartentierkompass.de/insektensommer · Keine offizielle Zählhilfe des NABU. Den Insektensommer veranstalten NABU und LBV.<br>Fotos: Wikimedia Commons, Urheber und Lizenzen unter gartentierkompass.de/bildnachweis</p></body></html>"""

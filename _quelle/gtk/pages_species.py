@@ -1,6 +1,7 @@
 """Artseiten (Steckbriefe)."""
 
 from urllib.parse import quote_plus
+from data.alts import ALT
 from data.more import DAMAGE, PAIRS
 from data.species import ROLE, S
 from data.vk import MERKMALE, RATGEBER
@@ -132,7 +133,7 @@ def page_species(s):
           faq_ld(s)]
     body = (head(R, title, desc, f'arten/{k}/', "article", og_img=f'photos/{k}.webp', og_alt=N, ld=ld)
             + nav(R, "bestimmen") + '<main id="main" tabindex="-1"> ' + crumbs(R, [("Arten", "arten/"), (N, f"arten/{k}/")]) +
-            f'<article class="sp wrap"> <div class="sp-top"> <figure class="sp-photo"> {img(R, k, "(max-width: 760px) 92vw, 560px", priority=True, alt=N if k in PHOTOS else "")} <figcaption>{cred_long(k)}</figcaption> </figure> '
+            f'<article class="sp wrap"> <div class="sp-top"> <figure class="sp-photo"> {img(R, k, "(max-width: 760px) 92vw, 560px", priority=True, alt=ALT.get(k, N))} <figcaption>{cred_long(k)}</figcaption> </figure> '
             f'<div class="sp-intro"> <h1>{e(N)}</h1> <p class="latin" lang="la">{e(s["latin"])}</p> <p class="row">{role_badge(s)}{grp_tag(s)}<span class="tag">{e(s["size"])}</span>'
             + "".join(f'<span class="tag act-tag"><svg aria-hidden="true"><use href="#{ACT[a][1]}"></use></svg>{ACT[a][0]}</span>' for a in s["acts"]) +
             f'</p> <p class="habs">{"".join(f"<span>{e(h)}</span>" for h in s["hab"])}</p> <p class="text">{e(s["short"])} {e(s["hl"])}</p> '

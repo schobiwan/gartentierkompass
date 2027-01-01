@@ -53,7 +53,7 @@ async function crawl(colorScheme) {
     // Einblende-Animationen abschließen, sonst misst axe halb durchsichtige Karten als zu kontrastarm
     await page.evaluate(() => document.getAnimations().forEach(a => { try { a.finish(); } catch {} }));
     await page.addScriptTag({ content: AXE });
-    const v = await page.evaluate(async () => (await window.axe.run(document, { resultTypes: ['violations'] }))
+    const v = await page.evaluate(async () => (await window.axe.run(document, { resultTypes: ['violations'], rules: { 'target-size': { enabled: true } } }))
       .violations.map(x => ({ id: x.id, node: x.nodes[0]?.html.slice(0, 120) })));
     v.forEach(x => { (axe[x.id] ||= { node: x.node, pages: [] }).pages.push(p); });
     await page.close();

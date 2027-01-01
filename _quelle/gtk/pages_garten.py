@@ -1,5 +1,6 @@
 """Im Garten: Gartenjahr, Ausrüstung, Ratgeber, Geschenke, Insektensommer."""
 
+from data.alts import ALT
 from data.more import GEAR_SECTIONS, MONTH_EVENTS, MONTH_PRODS, PRODUCTS
 from data.species import GROUPS, ROLE, S
 from data.vk import GESCHENKE, GESCHENKE_OHNE, MERKMALE, RATGEBER, RATGEBER_BESTIMMEN
@@ -51,7 +52,7 @@ def page_year():
         body = (head(R, fit_title(f"Gartentiere im {MN[m-1]}: wer ist jetzt aktiv?", f"Der Garten im {MN[m-1]}"), fit_desc(f"Was im {MN[m-1]} im Garten los ist: {MONTH_EVENTS[m][0]} {haupt}{MONTH_EVENTS[m][1]}"), f"gartenjahr/{MS[m-1]}/") + nav(R, "jahr") +
                 '<main id="main" tabindex="-1"> ' + crumbs(R, [("Gartenjahr", "gartenjahr/"), (MN[m-1], f"gartenjahr/{MS[m-1]}/")]) +
                 f'<section class="block page"> <div class="wrap"> <h1>Der Garten im {MN[m-1]}</h1> <p class="intro">{len(pk) + len(pr)} der {len(S)} Arten sind im {MN[m-1]} aktiv{davon}.</p> '
-                f'<ul class="evlist">{"".join(f"<li>{e(x)}</li>" for x in MONTH_EVENTS[m])}</ul> <p class="actions"><a class="btn ghost" href="{R}gartenjahr/{MS[pv-1]}/index.html">← {MN[pv-1]}</a> <a class="btn ghost" href="{R}gartenjahr/{MS[nx-1]}/index.html">{MN[nx-1]} →</a></p> </div> </section>\n'
+                f'<ul class="evlist">{"".join(f"<li>{e(x)}</li>" for x in MONTH_EVENTS[m])}</ul> <p class="actions"><a class="btn ghost" href="{R}gartenjahr/{MS[pv-1]}/index.html"><span aria-hidden="true">←&nbsp;</span>{MN[pv-1]}</a> <a class="btn ghost" href="{R}gartenjahr/{MS[nx-1]}/index.html">{MN[nx-1]}<span aria-hidden="true">&nbsp;→</span></a></p> </div> </section>\n'
                 f'{sec_pk}{sec_pr}{sec_b}{sec_w}<section class="gearband" aria-labelledby="h-gear"><div class="wrap"><div class="head-row"><h2 id="h-gear">Passend zum {MN[m-1]}</h2></div><ul class="products">{"".join(product(R, p) for p in MONTH_PRODS[m])}</ul>{ADNOTE}</div></section> </main> ' + footer(R))
         write(f"gartenjahr/{MS[m-1]}/index.html", body)
 
@@ -87,7 +88,7 @@ def page_ratgeber():
         body = (head(R, f'{d["title"]} · {SITE}', d["desc"], f"ratgeber/{slug}/", "article", ld=ld) + nav(R, "garten") +
                 '<main id="main" tabindex="-1"> ' + crumbs(R, [("Im Garten", "ratgeber/nuetzlinge/") if slug != "nuetzlinge" else ("Ratgeber", "ratgeber/nuetzlinge/"), (d["nav"], f"ratgeber/{slug}/")] if slug != "nuetzlinge" else [(d["nav"], f"ratgeber/{slug}/")]) +
                 f'<section class="block page"> <div class="wrap"> <h1>{e(d["title"])}</h1> <p class="intro">{e(d["intro"])}</p> {ADBANNER} <p>{d["short"]}</p> <nav class="toc" aria-label="Auf dieser Seite">{toc}</nav> </div> </section> '
-                f'<section class="block" id="vergleich" aria-labelledby="h-vgl"> <div class="wrap"> <h2 id="h-vgl">Im Vergleich</h2> <div class="cmp-wrap" tabindex="0" role="region" aria-label="Vergleichstabelle, seitlich scrollbar"><table class="cmp"> <thead><tr><th scope="col">{e(d.get("table_first", "Methode"))}</th>{th}</tr></thead> <tbody>{trs}</tbody> </table></div> {price_note} </div> </section> '
+                f'<section class="block" id="vergleich" aria-labelledby="h-vgl"> <div class="wrap"> <h2 id="h-vgl">Im Vergleich</h2> <div class="cmp-wrap" tabindex="0" role="region" aria-label="Vergleichstabelle"><table class="cmp"> <thead><tr><th scope="col">{e(d.get("table_first", "Methode"))}</th>{th}</tr></thead> <tbody>{trs}</tbody> </table></div> {price_note} </div> </section> '
                 + "".join(secs) +
                 f'<section class="block" id="tipps" aria-labelledby="h-tipps"> <div class="wrap"> <h2 id="h-tipps">{e(d["tips_title"])}</h2> <ul class="tips">{tips}</ul> </div> </section> '
                 f'<section class="block" id="fragen" aria-labelledby="h-faq"> <div class="wrap"> <h2 id="h-faq">Häufige Fragen</h2> {faq} <p class="stand">Von <a href="{R}ueber/index.html" rel="author">Nico Schober</a> · Stand: {STAND_DE}</p> </div> </section> '
@@ -121,7 +122,7 @@ def page_insektensommer():
             f'<p class="intro">Beim Insektensommer zählen jedes Jahr tausende Menschen eine Stunde lang Insekten und melden sie dem NABU. Mitmachen kann jede und jeder, im Garten, auf dem Balkon oder im Park. Hier findest du die {len(sp)} Insekten, die du im Garten am häufigsten siehst, und eine Zählkarte zum Ausdrucken.</p> '
             '<p class="isdate">Gezählt wird in zwei Zeiträumen von jeweils rund zehn Tagen, meist Anfang Juni und Anfang August. Die genauen Termine nennt der NABU auf <a href="https://www.insektensommer.de/" target="_blank" rel="noopener">insektensommer.de' + NEWWIN + '</a>.</p> '
             f'<p class="wlinks"><a class="btn" href="{R}downloads/zaehlkarte-insektensommer.pdf" download>Zählkarte als PDF (A4)</a> <a class="btn ghost" href="#arten">Arten ansehen</a></p> </div> '
-            f'<figure class="is-fig"> {img(R, "erdhummel", "(max-width: 760px) 92vw, 480px", priority=True, alt="Erdhummel auf einer Blüte")} <figcaption>{cred_long("erdhummel")}</figcaption> </figure> </div> </section> '
+            f'<figure class="is-fig"> {img(R, "erdhummel", "(max-width: 760px) 92vw, 480px", priority=True, alt=ALT["erdhummel"])} <figcaption>{cred_long("erdhummel")}</figcaption> </figure> </div> </section> '
             f'<section class="block" id="arten" aria-labelledby="h-arten"> <div class="wrap"> <h2 id="h-arten">Diese Insekten siehst du im Garten oft</h2> <p class="intro">Die Auswahl zeigt häufige Gartenarten. Gemeldet werden darf jedes Insekt, das du entdeckst. Spinnen, Schnecken und Regenwürmer sind keine Insekten und zählen nicht mit.</p> <ul class="mlist">{cards}</ul> </div> </section> '
             f'<section class="block" id="zaehlen" aria-labelledby="h-zaehlen"> <div class="wrap"> <h2 id="h-zaehlen">So zählst du richtig</h2> <ul class="tips">{tips}</ul> '
             f'<p class="printcard"><a class="btn" href="{R}downloads/zaehlkarte-insektensommer.pdf" download>Zählkarte zum Ausdrucken (PDF, A4)</a> <span>Die Karte zeigt alle {len(sp)} Arten mit Erkennungsmerkmal und einem Feld für die Anzahl. Sie ist ein Angebot des {SITE} und nicht die offizielle Zählhilfe des NABU.</span></p> </div> </section> '

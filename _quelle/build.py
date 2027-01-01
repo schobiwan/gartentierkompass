@@ -5,7 +5,7 @@ Aufruf aus diesem Ordner:  python3 build.py            -> schreibt die Website n
                             GTK_OUT=/pfad python3 build.py
                             python3 build.py --preview  -> nach ./out, Links behalten index.html (für die Vorschau im Chat,
                                                            die keine Ordner-Adressen kennt)
-Danach optional:           python3 -m tools.zaehlkarte  (PDF neu erzeugen, braucht Chrome + Playwright)
+Danach optional:           python3 -m tools.zaehlkarte  (PDF neu erzeugen, braucht WeasyPrint)
                             python3 -m tools.check      (Links und strukturierte Daten prüfen)
 """
 import os, re, sys
