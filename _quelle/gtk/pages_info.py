@@ -46,7 +46,7 @@ def page_about():
     sis = "".join(f'<li>{ext_link(u, e(t.split(":")[0]))}: {e(t.split(": ", 1)[1])}</li>' for u, t in SISTERS)
     inner = (f'<h1>Über den {SITE}</h1> <p class="intro">Der {SITE} hilft dir, die Tiere zu erkennen, die in deinem Garten leben: Nützlinge, Bestäuber, Schädlinge und Gäste wie Igel oder Erdkröte. Er zeigt {len(S)} typische Arten mit Foto und Merkmalen, erklärt in {n_pairs} Vergleichen die häufigsten Verwechslungen und führt vom Schadbild zum Verursacher.</p> '
              f'<h2>Wer den {SITE} macht</h2> <p>Den {SITE} betreibt Nico Schober aus Bremen als privates, unabhängiges Angebot. Texte, Auswahl der Arten und Gestaltung stammen von ihm. Die Seite gehört zu keinem Verband und keinem Hersteller. Die Kontaktdaten stehen im <a href="../impressum/index.html">Impressum</a>. Mehr über ihn erfährst du auf seiner Website <a href="https://www.nicoschober.com/" target="_blank" rel="me noopener">nicoschober.com<span class="sr-only"> (öffnet in neuem Fenster)</span></a>.</p> '
-             '<h2>Woher die Inhalte stammen</h2> <ul> <li><b>Steckbriefe:</b> Merkmale, Größe, Nahrung und Lebensweise sind mit gängigen Bestimmungsliteratur und der deutschsprachigen Wikipedia abgeglichen. Jede Artseite verlinkt weiterführende Quellen unter „Mehr erfahren“.</li> '
+             '<h2>Woher die Inhalte stammen</h2> <ul> <li><b>Steckbriefe:</b> Merkmale, Größe, Nahrung und Lebensweise sind mit gängigen Bestimmungsliteratur und der deutschsprachigen Wikipedia abgeglichen. Jede Artseite verlinkt weiterführende Quellen unter „Mehr erfahren“. Gute Anlaufstellen zum Weiterlesen stehen unter <a href="../links/index.html">Weiterführende Websites</a>.</li> '
              '<li><b>Jahreszeiten:</b> Die Angaben, wann eine Art zu sehen ist, sind grobe Richtwerte für Deutschland. Je nach Region und Wetter weichen sie ab.</li> '
              '<li><b>Fotos:</b> von Wikimedia Commons, unter freien Lizenzen, mit Namen der Fotografinnen und Fotografen an jedem Bild.</li> </ul> '
              '<p>Alle Urheber und Lizenzen stehen gesammelt unter <a href="../bildnachweis/index.html">Bildnachweis und Lizenzen</a>.</p> '
@@ -68,3 +68,14 @@ def page_links():
             '<main id="main" tabindex="-1"> ' + crumbs(R, [("Links", "links/")]) +
             f'<section class="block page legal"> <div class="wrap"> <h1>Weiterführende Websites</h1> <p class="intro">Seriöse Anlaufstellen zum Bestimmen, Mitmachen und Weiterlesen. Alle Links öffnen sich in einem neuen Fenster.</p> <div class="linkgroups">{groups}</div> </div> </section> </main> ' + footer(R))
     write("links/index.html", body)
+
+def page_404():
+    """Fehlerseite: statichost liefert dist/404.html bei unbekannten Adressen, deshalb alle Wege ab der Wurzel."""
+    R = "/"
+    ways = [("index.html", "Zur Startseite", "Tier suchen und nach Gruppe filtern"), ("arten/index.html", f"Alle {len(S)} Arten", "Steckbriefe von A bis Z"),
+            ("schadbilder/index.html", "Fraßspuren", "Vom Schadbild zum Verursacher"), ("gartenjahr/index.html", "Gartenjahr", "Wer gerade im Garten unterwegs ist")]
+    links = "".join(f'<li><a href="{R}{h}">{e(t)}</a><span>{e(d)}</span></li>' for h, t, d in ways)
+    top = head(R, f"Seite nicht gefunden · {SITE}", "Diese Seite gibt es nicht.", "404.html")
+    top = top.replace(f'<link rel="canonical" href="{BASE}404.html">', "").replace('content="max-image-preview:large"', 'content="noindex"')
+    write("404.html", top + nav(R, "") + '<main id="main" tabindex="-1"> <section class="block page legal"> <div class="wrap"> <h1>Hier ist kein Tier</h1> '
+          f'<p class="intro">Die Seite, die du suchst, gibt es nicht oder nicht mehr. Vielleicht hilft dir einer dieser Wege weiter:</p> <ul class="weblist">{links}</ul> </div> </section> </main> ' + footer(R))

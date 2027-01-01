@@ -61,7 +61,7 @@ def page_gear():
     secs = "".join(f'<h2 class="h3 gear-h" id="{sid}">{e(t)}</h2><ul class="products">{"".join(product(R, k) for k, v in PRODUCTS.items() if v[6] == sid)}</ul>' for sid, t in GEAR_SECTIONS)
     body = (head(R, f"Ausrüstung für den Naturgarten · {SITE}", "Nützlinge, Schneckenzaun, Kulturschutznetz, Nisthilfen und Becherlupe: was im naturnahen Garten wirklich hilft.", "ausruestung/") + nav(R, "gear") +
             '<main id="main" tabindex="-1"> ' + crumbs(R, [("Ausrüstung", "ausruestung/")]) +
-            '<section class="block page"> <div class="wrap"> <h1>Ausrüstung für den Naturgarten</h1> <p class="intro">Ein naturnaher Garten braucht vor allem Geduld und ein paar wilde Ecken. Diese Dinge helfen dir, Tiere zu beobachten, Helfer anzusiedeln und Gemüse ohne Gift zu schützen.</p> '
+            '<section class="block page"> <div class="wrap"> <h1>Ausrüstung für den Naturgarten</h1> <p class="intro">Ein naturnaher Garten braucht vor allem Geduld und ein paar wilde Ecken. Diese Dinge helfen dir, Tiere zu beobachten, Helfer anzusiedeln und Gemüse ohne Gift zu schützen. Du suchst etwas zum Verschenken? Ideen stehen unter <a href="../geschenke/index.html">Geschenke für Gartenfreunde</a>.</p> '
             f'{secs}{ADNOTE} </div> </section> </main> ' + footer(R))
     write("ausruestung/index.html", body)
 
